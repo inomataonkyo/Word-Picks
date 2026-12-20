@@ -31,7 +31,12 @@
       "air",
       "hmnblow",
       "human",
-      "blows"
+      "blows",
+      "punch",
+      "kick",
+      "slap",
+      "jab",
+      "bodyfall"
     ],
     "airbrst": [
       "air",
@@ -42,7 +47,12 @@
       "air",
       "firebrst",
       "fire",
-      "bursts"
+      "bursts",
+      "explosion",
+      "blast",
+      "detonation",
+      "boom",
+      "eruption"
     ],
     "airhiss": [
       "air",
@@ -51,7 +61,11 @@
     "hiss": [
       "airhiss",
       "air",
-      "hisses"
+      "hisses",
+      "cat",
+      "meow",
+      "purr",
+      "yowl"
     ],
     "airmisc": [
       "air"
@@ -112,7 +126,14 @@
     "helicopter": [
       "aeroheli",
       "aircraft",
-      "helicopters"
+      "helicopters",
+      "airplane",
+      "jet",
+      "chopper",
+      "propeller",
+      "flyby",
+      "takeoff",
+      "landing"
     ],
     "aeroint": [
       "aircraft",
@@ -140,7 +161,14 @@
     "jet": [
       "aerojet",
       "aircraft",
-      "jets"
+      "jets",
+      "airplane",
+      "helicopter",
+      "chopper",
+      "propeller",
+      "flyby",
+      "takeoff",
+      "landing"
     ],
     "aeromech": [
       "aircraft",
@@ -228,7 +256,13 @@
     "bell": [
       "alrmbell",
       "alarms",
-      "bells"
+      "bells",
+      "chime",
+      "gong",
+      "toll",
+      "ring",
+      "ding",
+      "resonator"
     ],
     "alrmbuzr": [
       "alarms",
@@ -246,7 +280,12 @@
     "clock": [
       "alrmclok",
       "alarms",
-      "clocks"
+      "clocks",
+      "tick",
+      "tock",
+      "timer",
+      "pendulum",
+      "winding"
     ],
     "alrmelec": [
       "alarms",
@@ -271,7 +310,12 @@
       "alarms",
       "vehsirn",
       "vehicles",
-      "sirens"
+      "sirens",
+      "horn",
+      "honk",
+      "beep",
+      "klaxon",
+      "alarm"
     ],
     "ambair": [
       "ambience",
@@ -440,7 +484,13 @@
     "forest": [
       "ambforst",
       "ambience",
-      "forests"
+      "forests",
+      "woods",
+      "jungle",
+      "nature",
+      "outdoor",
+      "meadow",
+      "wilderness"
     ],
     "ambgras": [
       "ambience",
@@ -509,7 +559,8 @@
       "movement",
       "winginsc",
       "wings",
-      "insects"
+      "insects",
+      "cricket"
     ],
     "amblake": [
       "ambience",
@@ -723,7 +774,13 @@
     ],
     "traffic": [
       "ambtraf",
-      "ambience"
+      "ambience",
+      "city",
+      "urban",
+      "street",
+      "downtown",
+      "alley",
+      "highway"
     ],
     "ambtran": [
       "ambience",
@@ -769,7 +826,11 @@
       "boatundwtr",
       "boats",
       "watrundwtr",
-      "water"
+      "water",
+      "submerge",
+      "dive",
+      "immerse",
+      "muffled"
     ],
     "amburbn": [
       "ambience",
@@ -778,7 +839,13 @@
     "urban": [
       "amburbn",
       "ambience",
-      "urbans"
+      "urbans",
+      "city",
+      "traffic",
+      "street",
+      "downtown",
+      "alley",
+      "highway"
     ],
     "ambwar": [
       "ambience",
@@ -867,7 +934,13 @@
     "dog": [
       "anmldog",
       "animals",
-      "dogs"
+      "dogs",
+      "bark",
+      "growl",
+      "howl",
+      "whine",
+      "yelp",
+      "snarl"
     ],
     "anmlwdog": [
       "animals",
@@ -890,7 +963,12 @@
       "animals",
       "feethors",
       "footsteps",
-      "horses"
+      "horses",
+      "gallop",
+      "trot",
+      "neigh",
+      "whinny",
+      "hoof"
     ],
     "anmlinsc": [
       "animals",
@@ -1090,7 +1168,13 @@
       "beeps",
       "general",
       "uibeep",
-      "user interface"
+      "user interface",
+      "horn",
+      "honk",
+      "klaxon",
+      "siren",
+      "alarm",
+      "chime"
     ],
     "general": [
       "beep",
@@ -1126,7 +1210,12 @@
     "timer": [
       "beeptimer",
       "beeps",
-      "timers"
+      "timers",
+      "clock",
+      "tick",
+      "tock",
+      "pendulum",
+      "winding"
     ],
     "beepveh": [
       "beeps",
@@ -1140,7 +1229,9 @@
       "sciveh",
       "scifi",
       "veh",
-      "vehicles"
+      "vehicles",
+      "car",
+      "auto"
     ],
     "bellanml": [
       "bells",
@@ -1189,7 +1280,13 @@
     "gong": [
       "bellgong",
       "bells",
-      "gongs"
+      "gongs",
+      "bell",
+      "chime",
+      "toll",
+      "ring",
+      "ding",
+      "resonator"
     ],
     "bellhand": [
       "bells",
@@ -1244,7 +1341,14 @@
     "crow": [
       "birdcrow",
       "birds",
-      "crows"
+      "crows",
+      "bird",
+      "chirp",
+      "tweet",
+      "squawk",
+      "caw",
+      "flap",
+      "wing"
     ],
     "birdfowl": [
       "birds",
@@ -1370,7 +1474,8 @@
       "trains",
       "vehhorn",
       "vehicles",
-      "horns"
+      "horns",
+      "honk"
     ],
     "boatint": [
       "boats",
@@ -1394,7 +1499,14 @@
     "motorboat": [
       "boatmotr",
       "boats",
-      "motorboats"
+      "motorboats",
+      "boat",
+      "ship",
+      "vessel",
+      "yacht",
+      "oar",
+      "paddle",
+      "anchor"
     ],
     "boatrace": [
       "boats",
@@ -1431,7 +1543,14 @@
     "ship": [
       "boatship",
       "boats",
-      "ships"
+      "ships",
+      "boat",
+      "vessel",
+      "yacht",
+      "motorboat",
+      "oar",
+      "paddle",
+      "anchor"
     ],
     "boatstm": [
       "boats",
@@ -1522,7 +1641,14 @@
     "ricochet": [
       "blltrico",
       "bullets",
-      "ricochets"
+      "ricochets",
+      "gunshot",
+      "shot",
+      "gunfire",
+      "rifle",
+      "pistol",
+      "shotgun",
+      "cannon"
     ],
     "blltshel": [
       "bullets",
@@ -1531,7 +1657,14 @@
     "shell": [
       "blltshel",
       "bullets",
-      "shells"
+      "shells",
+      "gunshot",
+      "shot",
+      "gunfire",
+      "rifle",
+      "pistol",
+      "shotgun",
+      "cannon"
     ],
     "toonanml": [
       "cartoon",
@@ -1581,7 +1714,14 @@
     "clang": [
       "toonclang",
       "cartoon",
-      "clangs"
+      "clangs",
+      "sword",
+      "blade",
+      "slash",
+      "slice",
+      "stab",
+      "parry",
+      "unsheathe"
     ],
     "tooncreak": [
       "cartoon",
@@ -1596,7 +1736,8 @@
       "leather",
       "ropecreak",
       "rope",
-      "creaks"
+      "creaks",
+      "squeak"
     ],
     "toonhorn": [
       "cartoon",
@@ -1615,7 +1756,12 @@
       "cartoon",
       "scimach",
       "scifi",
-      "machines"
+      "machines",
+      "machinery",
+      "gear",
+      "cog",
+      "ratchet",
+      "piston"
     ],
     "toonmisc": [
       "cartoon"
@@ -1667,7 +1813,14 @@
     "pop": [
       "toonpop",
       "cartoon",
-      "pops"
+      "pops",
+      "ui",
+      "interface",
+      "notification",
+      "alert",
+      "ping",
+      "ding",
+      "blip"
     ],
     "toonshake": [
       "cartoon",
@@ -1696,7 +1849,12 @@
     "squeak": [
       "toonsqk",
       "cartoon",
-      "squeaks"
+      "squeaks",
+      "creak",
+      "groan",
+      "moan",
+      "scrape",
+      "grate"
     ],
     "toonstrch": [
       "cartoon",
@@ -1717,7 +1875,12 @@
       "cartoon",
       "swsh",
       "swooshes",
-      "swishes"
+      "swishes",
+      "sword",
+      "blade",
+      "slash",
+      "slice",
+      "stab"
     ],
     "toontwang": [
       "cartoon",
@@ -1761,7 +1924,13 @@
     "whistle": [
       "toonwhis",
       "cartoon",
-      "whistles"
+      "whistles",
+      "train",
+      "locomotive",
+      "rail",
+      "subway",
+      "tram",
+      "track"
     ],
     "toonzip": [
       "cartoon",
@@ -2051,7 +2220,12 @@
       "clocks",
       "muscchim",
       "musical",
-      "chimes"
+      "chimes",
+      "horn",
+      "honk",
+      "beep",
+      "klaxon",
+      "siren"
     ],
     "clockmech": [
       "clocks",
@@ -2072,7 +2246,12 @@
     "tick": [
       "clocktick",
       "clocks",
-      "ticks"
+      "ticks",
+      "clock",
+      "tock",
+      "timer",
+      "pendulum",
+      "winding"
     ],
     "clothflp": [
       "cloth",
@@ -2102,7 +2281,14 @@
     "flap": [
       "clothflp",
       "cloth",
-      "flaps"
+      "flaps",
+      "fabric",
+      "rustle",
+      "flutter",
+      "brush",
+      "rub",
+      "bird",
+      "chirp"
     ],
     "clothhndl": [
       "cloth",
@@ -2128,7 +2314,12 @@
       "cloth",
       "paprrip",
       "paper",
-      "rips"
+      "rips",
+      "break",
+      "snap",
+      "crack",
+      "fracture",
+      "split"
     ],
     "comav": [
       "communications",
@@ -2219,7 +2410,14 @@
     "static": [
       "comstatic",
       "communications",
-      "statics"
+      "statics",
+      "spark",
+      "arc",
+      "zap",
+      "buzz",
+      "hum",
+      "electricity",
+      "shock"
     ],
     "comtelm": [
       "communications",
@@ -2227,7 +2425,14 @@
     ],
     "telemetry": [
       "comtelm",
-      "communications"
+      "communications",
+      "glitch",
+      "static",
+      "distortion",
+      "noise",
+      "interference",
+      "modem",
+      "data"
     ],
     "comtelph": [
       "communications",
@@ -2338,7 +2543,13 @@
     "beast": [
       "creabeast",
       "creatures",
-      "beasts"
+      "beasts",
+      "monster",
+      "creature",
+      "roar",
+      "screech",
+      "shriek",
+      "snort"
     ],
     "creablob": [
       "creatures",
@@ -2414,7 +2625,13 @@
     "monster": [
       "creamnstr",
       "creatures",
-      "monsters"
+      "monsters",
+      "creature",
+      "beast",
+      "roar",
+      "screech",
+      "shriek",
+      "snort"
     ],
     "crearept": [
       "creatures",
@@ -2488,7 +2705,14 @@
     "applause": [
       "crwdapls",
       "crowds",
-      "applauses"
+      "applauses",
+      "crowd",
+      "audience",
+      "cheer",
+      "murmur",
+      "chatter",
+      "laughter",
+      "gasp"
     ],
     "crwdbatl": [
       "crowds",
@@ -2536,7 +2760,14 @@
     ],
     "laughter": [
       "crwdlaff",
-      "crowds"
+      "crowds",
+      "crowd",
+      "audience",
+      "applause",
+      "cheer",
+      "murmur",
+      "chatter",
+      "gasp"
     ],
     "crwdloop": [
       "crowds",
@@ -2604,7 +2835,14 @@
     "boom": [
       "dsgnboom",
       "designed",
-      "booms"
+      "booms",
+      "thunder",
+      "thunderclap",
+      "rumble",
+      "lightning",
+      "crack",
+      "explosion",
+      "blast"
     ],
     "dsgnbram": [
       "designed",
@@ -2613,7 +2851,13 @@
     "braam": [
       "dsgnbram",
       "designed",
-      "braams"
+      "braams",
+      "riser",
+      "stinger",
+      "hit",
+      "swell",
+      "tension",
+      "transition"
     ],
     "dsgndist": [
       "designed",
@@ -2622,7 +2866,14 @@
     "distortion": [
       "dsgndist",
       "designed",
-      "distortions"
+      "distortions",
+      "glitch",
+      "static",
+      "noise",
+      "interference",
+      "telemetry",
+      "modem",
+      "data"
     ],
     "dsgndron": [
       "designed",
@@ -2631,7 +2882,13 @@
     "drone": [
       "dsgndron",
       "designed",
-      "drones"
+      "drones",
+      "ambience",
+      "atmosphere",
+      "background",
+      "roomtone",
+      "bed",
+      "environment"
     ],
     "dsgnerie": [
       "designed",
@@ -2676,7 +2933,13 @@
     "riser": [
       "dsgnrise",
       "designed",
-      "risers"
+      "risers",
+      "stinger",
+      "hit",
+      "swell",
+      "tension",
+      "transition",
+      "braam"
     ],
     "dsgnrmbl": [
       "designed",
@@ -2685,7 +2948,12 @@
     "rumble": [
       "dsgnrmbl",
       "designed",
-      "rumbles"
+      "rumbles",
+      "thunder",
+      "thunderclap",
+      "lightning",
+      "crack",
+      "boom"
     ],
     "dsgnrythm": [
       "designed",
@@ -2708,7 +2976,12 @@
       "designed",
       "muscstngr",
       "musical",
-      "stingers"
+      "stingers",
+      "riser",
+      "hit",
+      "swell",
+      "tension",
+      "transition"
     ],
     "dsgnsynth": [
       "designed",
@@ -2737,7 +3010,10 @@
       "fire",
       "whsh",
       "swooshes",
-      "whooshes"
+      "whooshes",
+      "wind",
+      "breeze",
+      "gust"
     ],
     "destrclpse": [
       "destruction",
@@ -2753,7 +3029,12 @@
     "collapse": [
       "destrclpse",
       "destruction",
-      "collapses"
+      "collapses",
+      "fall",
+      "drop",
+      "tumble",
+      "plunge",
+      "topple"
     ],
     "destrcrsh": [
       "destruction",
@@ -2899,7 +3180,14 @@
     "gate": [
       "doorgate",
       "doors",
-      "gates"
+      "gates",
+      "door",
+      "hatch",
+      "portal",
+      "slam",
+      "latch",
+      "bolt",
+      "hinge"
     ],
     "doorglas": [
       "doors",
@@ -2960,7 +3248,12 @@
       "doors",
       "wndwknck",
       "windows",
-      "knocks"
+      "knocks",
+      "impact",
+      "hit",
+      "strike",
+      "thud",
+      "thump"
     ],
     "doormetl": [
       "doors",
@@ -3138,7 +3431,14 @@
     "arc": [
       "elecarc",
       "electricity",
-      "arcs"
+      "arcs",
+      "spark",
+      "zap",
+      "buzz",
+      "hum",
+      "static",
+      "shock",
+      "surge"
     ],
     "elecbuzz": [
       "electricity",
@@ -3176,7 +3476,14 @@
     "zap": [
       "eleczap",
       "electricity",
-      "zaps"
+      "zaps",
+      "spark",
+      "arc",
+      "buzz",
+      "hum",
+      "static",
+      "shock",
+      "surge"
     ],
     "equipbridle": [
       "equipment",
@@ -3292,7 +3599,13 @@
     "bodyfall": [
       "fghtbf",
       "fight",
-      "bodyfalls"
+      "bodyfalls",
+      "punch",
+      "kick",
+      "slap",
+      "blow",
+      "jab",
+      "wrestle"
     ],
     "fghtclth": [
       "fight",
@@ -3355,7 +3668,13 @@
     "crackle": [
       "firecrkl",
       "fire",
-      "crackles"
+      "crackles",
+      "flame",
+      "blaze",
+      "inferno",
+      "torch",
+      "burn",
+      "ignite"
     ],
     "firegas": [
       "fire",
@@ -3373,7 +3692,13 @@
     "ignite": [
       "fireign",
       "fire",
-      "ignites"
+      "ignites",
+      "flame",
+      "blaze",
+      "inferno",
+      "crackle",
+      "torch",
+      "burn"
     ],
     "firemisc": [
       "fire"
@@ -3394,7 +3719,13 @@
     "torch": [
       "firetrch",
       "fire",
-      "torches"
+      "torches",
+      "flame",
+      "blaze",
+      "inferno",
+      "crackle",
+      "burn",
+      "ignite"
     ],
     "fireturb": [
       "fire",
@@ -3557,7 +3888,12 @@
       "food & drink",
       "watrpour",
       "water",
-      "pours"
+      "pours",
+      "splash",
+      "drip",
+      "droplet",
+      "trickle",
+      "gush"
     ],
     "foodtware": [
       "food & drink",
@@ -3595,7 +3931,10 @@
       "movement",
       "wingcrea",
       "wings",
-      "creatures"
+      "creatures",
+      "monster",
+      "beast",
+      "roar"
     ],
     "feethors": [
       "footsteps",
@@ -3810,7 +4149,14 @@
     "burn": [
       "goreburn",
       "gore",
-      "burns"
+      "burns",
+      "fire",
+      "flame",
+      "blaze",
+      "inferno",
+      "crackle",
+      "torch",
+      "ignite"
     ],
     "goreflsh": [
       "gore",
@@ -3856,7 +4202,14 @@
     "stab": [
       "gorestab",
       "gore",
-      "stabs"
+      "stabs",
+      "sword",
+      "blade",
+      "slash",
+      "slice",
+      "parry",
+      "clang",
+      "unsheathe"
     ],
     "gunantq": [
       "guns",
@@ -3911,7 +4264,14 @@
     "cannon": [
       "guncano",
       "guns",
-      "cannons"
+      "cannons",
+      "gunshot",
+      "shot",
+      "gunfire",
+      "rifle",
+      "pistol",
+      "shotgun",
+      "shell"
     ],
     "gunhndl": [
       "guns",
@@ -3935,7 +4295,14 @@
     "pistol": [
       "gunpis",
       "guns",
-      "pistols"
+      "pistols",
+      "gunshot",
+      "shot",
+      "gunfire",
+      "rifle",
+      "shotgun",
+      "cannon",
+      "shell"
     ],
     "gunrif": [
       "guns",
@@ -3944,7 +4311,14 @@
     "rifle": [
       "gunrif",
       "guns",
-      "rifles"
+      "rifles",
+      "gunshot",
+      "shot",
+      "gunfire",
+      "pistol",
+      "shotgun",
+      "cannon",
+      "shell"
     ],
     "gunshotg": [
       "guns",
@@ -3953,7 +4327,14 @@
     "shotgun": [
       "gunshotg",
       "guns",
-      "shotguns"
+      "shotguns",
+      "gunshot",
+      "shot",
+      "gunfire",
+      "rifle",
+      "pistol",
+      "cannon",
+      "shell"
     ],
     "gunsupr": [
       "guns",
@@ -4008,7 +4389,13 @@
       "hmnbrth",
       "human",
       "breathes",
-      "breaths"
+      "breaths",
+      "heartbeat",
+      "pulse",
+      "throb",
+      "gasp",
+      "pant",
+      "sigh"
     ],
     "hmnburp": [
       "human",
@@ -4035,7 +4422,14 @@
     "heartbeat": [
       "hmnhart",
       "human",
-      "heartbeats"
+      "heartbeats",
+      "pulse",
+      "throb",
+      "breath",
+      "gasp",
+      "pant",
+      "sigh",
+      "inhale"
     ],
     "hmnkiss": [
       "human",
@@ -4175,7 +4569,13 @@
     "beam": [
       "lasrbeam",
       "lasers",
-      "beams"
+      "beams",
+      "laser",
+      "blaster",
+      "phaser",
+      "plasma",
+      "ray",
+      "pulse"
     ],
     "lasrgun": [
       "lasers",
@@ -4503,7 +4903,12 @@
       "mechanical",
       "uiclick",
       "user interface",
-      "clicks"
+      "clicks",
+      "lock",
+      "unlock",
+      "key",
+      "deadbolt",
+      "padlock"
     ],
     "mechgear": [
       "mechanical",
@@ -4525,7 +4930,14 @@
     "latch": [
       "mechltch",
       "mechanical",
-      "latches"
+      "latches",
+      "door",
+      "gate",
+      "hatch",
+      "portal",
+      "slam",
+      "bolt",
+      "hinge"
     ],
     "mechlvr": [
       "mechanical",
@@ -4534,7 +4946,14 @@
     "lever": [
       "mechlvr",
       "mechanical",
-      "levers"
+      "levers",
+      "switch",
+      "button",
+      "toggle",
+      "dial",
+      "knob",
+      "relay",
+      "snap"
     ],
     "mechlock": [
       "mechanical",
@@ -4543,7 +4962,13 @@
     "lock": [
       "mechlock",
       "mechanical",
-      "locks"
+      "locks",
+      "unlock",
+      "key",
+      "deadbolt",
+      "padlock",
+      "click",
+      "clack"
     ],
     "mechmisc": [
       "mechanical"
@@ -4564,7 +4989,14 @@
     "ratchet": [
       "mechrtch",
       "mechanical",
-      "ratchets"
+      "ratchets",
+      "machine",
+      "machinery",
+      "gear",
+      "cog",
+      "piston",
+      "hydraulic",
+      "pneumatic"
     ],
     "mechrelay": [
       "mechanical",
@@ -4573,7 +5005,14 @@
     "relay": [
       "mechrelay",
       "mechanical",
-      "relays"
+      "relays",
+      "switch",
+      "button",
+      "toggle",
+      "lever",
+      "dial",
+      "knob",
+      "snap"
     ],
     "mechrolr": [
       "mechanical",
@@ -4591,7 +5030,14 @@
     "switch": [
       "mechswtch",
       "mechanical",
-      "switches"
+      "switches",
+      "button",
+      "toggle",
+      "lever",
+      "dial",
+      "knob",
+      "relay",
+      "snap"
     ],
     "metlbrk": [
       "metal",
@@ -4664,7 +5110,14 @@
     "servo": [
       "motrsrvo",
       "motors",
-      "servos"
+      "servos",
+      "machine",
+      "machinery",
+      "gear",
+      "cog",
+      "ratchet",
+      "piston",
+      "hydraulic"
     ],
     "motrturb": [
       "motors",
@@ -4699,7 +5152,14 @@
     "crowd": [
       "movecrwd",
       "movement",
-      "crowds"
+      "crowds",
+      "audience",
+      "applause",
+      "cheer",
+      "murmur",
+      "chatter",
+      "laughter",
+      "gasp"
     ],
     "movehmn": [
       "movement",
@@ -4788,7 +5248,13 @@
     "percussion": [
       "muscperc",
       "musical",
-      "percussions"
+      "percussions",
+      "drum",
+      "cymbal",
+      "snare",
+      "timpani",
+      "strike",
+      "roll"
     ],
     "musctnprc": [
       "musical",
@@ -5155,7 +5621,13 @@
     "flutter": [
       "paprfltr",
       "paper",
-      "flutters"
+      "flutters",
+      "cloth",
+      "fabric",
+      "rustle",
+      "flap",
+      "brush",
+      "rub"
     ],
     "paprfric": [
       "paper",
@@ -5464,7 +5936,12 @@
       "scifi",
       "vehalrm",
       "vehicles",
-      "alarms"
+      "alarms",
+      "horn",
+      "honk",
+      "beep",
+      "klaxon",
+      "siren"
     ],
     "scicmpt": [
       "scifi",
@@ -5518,7 +5995,14 @@
     "spaceship": [
       "sciship",
       "scifi",
-      "spaceships"
+      "spaceships",
+      "futuristic",
+      "cyber",
+      "synth",
+      "alien",
+      "spacecraft",
+      "warp",
+      "teleport"
     ],
     "sciveh": [
       "scifi",
@@ -5703,7 +6187,14 @@
     "pneumatic": [
       "toolpneu",
       "tools",
-      "pneumatics"
+      "pneumatics",
+      "machine",
+      "machinery",
+      "gear",
+      "cog",
+      "ratchet",
+      "piston",
+      "hydraulic"
     ],
     "toolpowr": [
       "tools",
@@ -5771,7 +6262,11 @@
       "vehbrake",
       "vehicles",
       "brakees",
-      "brakes"
+      "brakes",
+      "tire",
+      "skid",
+      "screech",
+      "drift"
     ],
     "trnclak": [
       "trains",
@@ -5780,7 +6275,13 @@
     "clack": [
       "trnclak",
       "trains",
-      "clacks"
+      "clacks",
+      "lock",
+      "unlock",
+      "key",
+      "deadbolt",
+      "padlock",
+      "click"
     ],
     "trndoor": [
       "trains",
@@ -5832,7 +6333,13 @@
     "subway": [
       "trnsbwy",
       "trains",
-      "subways"
+      "subways",
+      "train",
+      "locomotive",
+      "rail",
+      "tram",
+      "track",
+      "whistle"
     ],
     "trntram": [
       "trains",
@@ -5841,7 +6348,13 @@
     "tram": [
       "trntram",
       "trains",
-      "trams"
+      "trams",
+      "train",
+      "locomotive",
+      "rail",
+      "subway",
+      "track",
+      "whistle"
     ],
     "uialert": [
       "user interface",
@@ -5865,7 +6378,14 @@
     "alert": [
       "uialert",
       "user interface",
-      "alerts"
+      "alerts",
+      "ui",
+      "interface",
+      "notification",
+      "ping",
+      "ding",
+      "pop",
+      "blip"
     ],
     "uibeep": [
       "user interface",
@@ -5881,7 +6401,14 @@
     ],
     "data": [
       "uidata",
-      "user interface"
+      "user interface",
+      "glitch",
+      "static",
+      "distortion",
+      "noise",
+      "interference",
+      "telemetry",
+      "modem"
     ],
     "uiglitch": [
       "user interface",
@@ -5890,7 +6417,14 @@
     "glitch": [
       "uiglitch",
       "user interface",
-      "glitches"
+      "glitches",
+      "static",
+      "distortion",
+      "noise",
+      "interference",
+      "telemetry",
+      "modem",
+      "data"
     ],
     "uimisc": [
       "user interface"
@@ -6009,7 +6543,14 @@
     "car": [
       "vehcar",
       "vehicles",
-      "cars"
+      "cars",
+      "vehicle",
+      "auto",
+      "sedan",
+      "truck",
+      "van",
+      "engine",
+      "motor"
     ],
     "vehcnst": [
       "vehicles",
@@ -6098,7 +6639,13 @@
     "skid": [
       "vehskid",
       "vehicles",
-      "skids"
+      "skids",
+      "tire",
+      "screech",
+      "drift",
+      "brake",
+      "squeal",
+      "peel"
     ],
     "vehsusp": [
       "vehicles",
@@ -6116,7 +6663,13 @@
       "vehtire",
       "vehicles",
       "tyre",
-      "tires"
+      "tires",
+      "skid",
+      "screech",
+      "drift",
+      "brake",
+      "squeal",
+      "peel"
     ],
     "vehtruck": [
       "vehicles",
@@ -6188,7 +6741,14 @@
     "alien": [
       "voxalien",
       "voices",
-      "aliens"
+      "aliens",
+      "scifi",
+      "futuristic",
+      "cyber",
+      "synth",
+      "spacecraft",
+      "spaceship",
+      "warp"
     ],
     "voxbaby": [
       "voices",
@@ -6207,7 +6767,14 @@
     "cheer": [
       "voxcheer",
       "voices",
-      "cheers"
+      "cheers",
+      "crowd",
+      "audience",
+      "applause",
+      "murmur",
+      "chatter",
+      "laughter",
+      "gasp"
     ],
     "voxchld": [
       "voices",
@@ -6322,7 +6889,14 @@
     "drip": [
       "watrdrip",
       "water",
-      "drips"
+      "drips",
+      "splash",
+      "droplet",
+      "trickle",
+      "pour",
+      "gush",
+      "flow",
+      "stream"
     ],
     "watrfizz": [
       "water",
@@ -6331,7 +6905,12 @@
     "fizz": [
       "watrfizz",
       "water",
-      "fizzes"
+      "fizzes",
+      "bubble",
+      "gurgle",
+      "boil",
+      "simmer",
+      "glug"
     ],
     "watrflow": [
       "water",
@@ -6340,7 +6919,14 @@
     "flow": [
       "watrflow",
       "water",
-      "flows"
+      "flows",
+      "splash",
+      "drip",
+      "droplet",
+      "trickle",
+      "pour",
+      "gush",
+      "stream"
     ],
     "watrfoun": [
       "water",
@@ -6390,7 +6976,14 @@
     "splash": [
       "watrsplsh",
       "water",
-      "splashes"
+      "splashes",
+      "drip",
+      "droplet",
+      "trickle",
+      "pour",
+      "gush",
+      "flow",
+      "stream"
     ],
     "watrspray": [
       "water",
@@ -6411,7 +7004,13 @@
     ],
     "surf": [
       "watrsurf",
-      "water"
+      "water",
+      "wave",
+      "tide",
+      "swell",
+      "foam",
+      "ripple",
+      "wash"
     ],
     "watrturb": [
       "water",
@@ -6437,7 +7036,13 @@
     "wave": [
       "watrwave",
       "water",
-      "waves"
+      "waves",
+      "surf",
+      "tide",
+      "swell",
+      "foam",
+      "ripple",
+      "wash"
     ],
     "weaparmr": [
       "weapons",
@@ -6543,7 +7148,14 @@
     "sword": [
       "weapswrd",
       "weapons",
-      "swords"
+      "swords",
+      "blade",
+      "slash",
+      "slice",
+      "stab",
+      "parry",
+      "clang",
+      "unsheathe"
     ],
     "weapwhip": [
       "weapons",
@@ -6552,7 +7164,14 @@
     "whip": [
       "weapwhip",
       "weapons",
-      "whips"
+      "whips",
+      "whoosh",
+      "swoosh",
+      "swish",
+      "whir",
+      "flyby",
+      "passby",
+      "sweep"
     ],
     "hail": [
       "weather"
@@ -6569,7 +7188,13 @@
     ],
     "storm": [
       "weather",
-      "storms"
+      "storms",
+      "rain",
+      "drizzle",
+      "downpour",
+      "shower",
+      "sprinkle",
+      "deluge"
     ],
     "thun": [
       "weather",
@@ -6578,7 +7203,12 @@
     "thunder": [
       "thun",
       "weather",
-      "thunders"
+      "thunders",
+      "thunderclap",
+      "rumble",
+      "lightning",
+      "crack",
+      "boom"
     ],
     "whsthmn": [
       "whistles",
@@ -6627,7 +7257,13 @@
     "gust": [
       "windgust",
       "wind",
-      "gusts"
+      "gusts",
+      "breeze",
+      "gale",
+      "draft",
+      "howl",
+      "whoosh",
+      "zephyr"
     ],
     "windint": [
       "wind",
@@ -6709,7 +7345,14 @@
     "bird": [
       "wingbird",
       "wings",
-      "birds"
+      "birds",
+      "chirp",
+      "tweet",
+      "squawk",
+      "crow",
+      "caw",
+      "flap",
+      "wing"
     ],
     "wingcrea": [
       "wings",
@@ -6766,14 +7409,25 @@
     "atmosphere": [
       "amb",
       "ambience",
-      "atmospheres"
+      "atmospheres",
+      "background",
+      "roomtone",
+      "drone",
+      "bed",
+      "environment"
     ],
     "bg": [
       "background"
     ],
     "background": [
       "bg",
-      "backgrounds"
+      "backgrounds",
+      "ambience",
+      "atmosphere",
+      "roomtone",
+      "drone",
+      "bed",
+      "environment"
     ],
     "veh": [
       "vehicle"
@@ -6783,16 +7437,36 @@
     ],
     "explosion": [
       "exp",
-      "explosions"
+      "explosions",
+      "blast",
+      "detonation",
+      "boom",
+      "burst",
+      "eruption",
+      "implosion"
     ],
     "fol": [
       "foley"
     ],
     "ui": [
-      "interface"
+      "interface",
+      "notification",
+      "alert",
+      "ping",
+      "ding",
+      "pop",
+      "blip",
+      "chirp"
     ],
     "interface": [
-      "ui"
+      "ui",
+      "notification",
+      "alert",
+      "ping",
+      "ding",
+      "pop",
+      "blip",
+      "chirp"
     ],
     "dist": [
       "distant"
@@ -6823,7 +7497,13 @@
     ],
     "boot": [
       "trunk",
-      "boots"
+      "boots",
+      "powerup",
+      "powerdown",
+      "charge",
+      "shutdown",
+      "energize",
+      "overload"
     ],
     "trunk": [
       "boot",
@@ -6840,7 +7520,15 @@
     ],
     "truck": [
       "lorry",
-      "trucks"
+      "trucks",
+      "car",
+      "vehicle",
+      "auto",
+      "sedan",
+      "van",
+      "engine",
+      "motor",
+      "rev"
     ],
     "lift": [
       "elevator",
@@ -7625,7 +8313,15 @@
       "airplane"
     ],
     "airplane": [
-      "airplanes"
+      "airplanes",
+      "aircraft",
+      "jet",
+      "helicopter",
+      "chopper",
+      "propeller",
+      "flyby",
+      "takeoff",
+      "landing"
     ],
     "airport": [
       "airports"
@@ -7670,7 +8366,13 @@
       "alight"
     ],
     "alley": [
-      "alleys"
+      "alleys",
+      "city",
+      "urban",
+      "traffic",
+      "street",
+      "downtown",
+      "highway"
     ],
     "alleys": [
       "alley"
@@ -7812,7 +8514,14 @@
       "ana"
     ],
     "anchor": [
-      "anchors"
+      "anchors",
+      "boat",
+      "ship",
+      "vessel",
+      "yacht",
+      "motorboat",
+      "oar",
+      "paddle"
     ],
     "anchors": [
       "anchor"
@@ -7830,7 +8539,13 @@
       "andrew"
     ],
     "android": [
-      "androids"
+      "androids",
+      "robot",
+      "droid",
+      "mech",
+      "cyborg",
+      "actuator",
+      "whir"
     ],
     "androids": [
       "android"
@@ -8362,7 +9077,14 @@
       "audience"
     ],
     "audience": [
-      "audiences"
+      "audiences",
+      "crowd",
+      "applause",
+      "cheer",
+      "murmur",
+      "chatter",
+      "laughter",
+      "gasp"
     ],
     "auklet": [
       "auklets"
@@ -8389,7 +9111,16 @@
       "automobile"
     ],
     "auto": [
-      "autos"
+      "autos",
+      "car",
+      "vehicle",
+      "sedan",
+      "truck",
+      "van",
+      "engine",
+      "motor",
+      "rev",
+      "idle"
     ],
     "autos": [
       "auto"
@@ -8693,7 +9424,15 @@
       "banger"
     ],
     "bang": [
-      "bangs"
+      "bangs",
+      "impact",
+      "hit",
+      "strike",
+      "thud",
+      "thump",
+      "slam",
+      "knock",
+      "pound"
     ],
     "bangs": [
       "bang"
@@ -8753,7 +9492,13 @@
       "barking"
     ],
     "bark": [
-      "barks"
+      "barks",
+      "dog",
+      "growl",
+      "howl",
+      "whine",
+      "yelp",
+      "snarl"
     ],
     "barks": [
       "bark"
@@ -9036,7 +9781,13 @@
       "becomes"
     ],
     "bed": [
-      "beds"
+      "beds",
+      "ambience",
+      "atmosphere",
+      "background",
+      "roomtone",
+      "drone",
+      "environment"
     ],
     "beds": [
       "bed"
@@ -9054,7 +9805,14 @@
       "beeper"
     ],
     "bee": [
-      "bees"
+      "bees",
+      "insect",
+      "cricket",
+      "cicada",
+      "wasp",
+      "fly",
+      "mosquito",
+      "swarm"
     ],
     "bees": [
       "bee"
@@ -9353,7 +10111,15 @@
       "blade"
     ],
     "blade": [
-      "blades"
+      "blades",
+      "sword",
+      "slash",
+      "slice",
+      "stab",
+      "parry",
+      "clang",
+      "unsheathe",
+      "swish"
     ],
     "blanket": [
       "blankets"
@@ -9380,13 +10146,25 @@
       "bla"
     ],
     "blaster": [
-      "blasters"
+      "blasters",
+      "laser",
+      "beam",
+      "phaser",
+      "plasma",
+      "ray",
+      "pulse"
     ],
     "blasters": [
       "blaster"
     ],
     "blast": [
-      "blasts"
+      "blasts",
+      "explosion",
+      "detonation",
+      "boom",
+      "burst",
+      "eruption",
+      "implosion"
     ],
     "blasts": [
       "blast"
@@ -9446,7 +10224,15 @@
       "blink"
     ],
     "blip": [
-      "blips"
+      "blips",
+      "ui",
+      "interface",
+      "notification",
+      "alert",
+      "ping",
+      "ding",
+      "pop",
+      "chirp"
     ],
     "blips": [
       "blip"
@@ -9573,7 +10359,14 @@
       "boar"
     ],
     "boat": [
-      "boats"
+      "boats",
+      "ship",
+      "vessel",
+      "yacht",
+      "motorboat",
+      "oar",
+      "paddle",
+      "anchor"
     ],
     "boatswain": [
       "boatswains"
@@ -9615,7 +10408,12 @@
       "boiler"
     ],
     "boil": [
-      "boils"
+      "boils",
+      "bubble",
+      "fizz",
+      "gurgle",
+      "simmer",
+      "glug"
     ],
     "boils": [
       "boil"
@@ -9642,7 +10440,14 @@
       "bol"
     ],
     "bolt": [
-      "bolts"
+      "bolts",
+      "door",
+      "gate",
+      "hatch",
+      "portal",
+      "slam",
+      "latch",
+      "hinge"
     ],
     "bolts": [
       "bolt"
@@ -10017,7 +10822,14 @@
       "breeze"
     ],
     "breeze": [
-      "breezes"
+      "breezes",
+      "wind",
+      "gust",
+      "gale",
+      "draft",
+      "howl",
+      "whoosh",
+      "zephyr"
     ],
     "brewer": [
       "brewers"
@@ -10114,7 +10926,13 @@
       "bru"
     ],
     "brush": [
-      "brushes"
+      "brushes",
+      "cloth",
+      "fabric",
+      "rustle",
+      "flutter",
+      "flap",
+      "rub"
     ],
     "brushes": [
       "brush"
@@ -10124,7 +10942,12 @@
       "bubbls"
     ],
     "bubble": [
-      "bubbles"
+      "bubbles",
+      "fizz",
+      "gurgle",
+      "boil",
+      "simmer",
+      "glug"
     ],
     "bubbls": [
       "bubbl"
@@ -10449,7 +11272,14 @@
       "butterfly"
     ],
     "button": [
-      "buttons"
+      "buttons",
+      "switch",
+      "toggle",
+      "lever",
+      "dial",
+      "knob",
+      "relay",
+      "snap"
     ],
     "buttons": [
       "button"
@@ -10476,7 +11306,15 @@
       "buzzer"
     ],
     "buzz": [
-      "buzzes"
+      "buzzes",
+      "spark",
+      "arc",
+      "zap",
+      "hum",
+      "electricity",
+      "static",
+      "shock",
+      "surge"
     ],
     "buzzes": [
       "buzz"
@@ -11022,7 +11860,11 @@
       "cathedral"
     ],
     "cat": [
-      "cats"
+      "cats",
+      "meow",
+      "purr",
+      "hiss",
+      "yowl"
     ],
     "cats": [
       "cat"
@@ -11062,7 +11904,15 @@
       "cavity"
     ],
     "caw": [
-      "caws"
+      "caws",
+      "bird",
+      "chirp",
+      "tweet",
+      "squawk",
+      "crow",
+      "flap",
+      "wing",
+      "flock"
     ],
     "caws": [
       "caw"
@@ -11306,7 +12156,13 @@
       "charge"
     ],
     "charge": [
-      "charges"
+      "charges",
+      "powerup",
+      "powerdown",
+      "boot",
+      "shutdown",
+      "energize",
+      "overload"
     ],
     "cha": [
       "chas"
@@ -11335,7 +12191,14 @@
       "chat"
     ],
     "chatter": [
-      "chatters"
+      "chatters",
+      "crowd",
+      "audience",
+      "applause",
+      "cheer",
+      "murmur",
+      "laughter",
+      "gasp"
     ],
     "chatters": [
       "chatter"
@@ -11502,7 +12365,16 @@
       "chip"
     ],
     "chirp": [
-      "chirps"
+      "chirps",
+      "ui",
+      "interface",
+      "notification",
+      "alert",
+      "ping",
+      "ding",
+      "pop",
+      "blip",
+      "bird"
     ],
     "chirps": [
       "chirp"
@@ -11526,7 +12398,14 @@
       "chi"
     ],
     "chisel": [
-      "chisels"
+      "chisels",
+      "drill",
+      "saw",
+      "hammer",
+      "wrench",
+      "grind",
+      "weld",
+      "sand"
     ],
     "chisels": [
       "chisel"
@@ -11574,7 +12453,15 @@
       "chomp"
     ],
     "chopper": [
-      "choppers"
+      "choppers",
+      "airplane",
+      "aircraft",
+      "jet",
+      "helicopter",
+      "propeller",
+      "flyby",
+      "takeoff",
+      "landing"
     ],
     "choppers": [
       "chopper"
@@ -11692,7 +12579,14 @@
       "chutes"
     ],
     "cicada": [
-      "cicadas"
+      "cicadas",
+      "insect",
+      "cricket",
+      "bee",
+      "wasp",
+      "fly",
+      "mosquito",
+      "swarm"
     ],
     "cicadas": [
       "cicada"
@@ -11766,7 +12660,13 @@
       "cisticola"
     ],
     "city": [
-      "cities"
+      "cities",
+      "urban",
+      "traffic",
+      "street",
+      "downtown",
+      "alley",
+      "highway"
     ],
     "cities": [
       "city"
@@ -12247,7 +13147,15 @@
       "coco"
     ],
     "cog": [
-      "cogs"
+      "cogs",
+      "machine",
+      "machinery",
+      "gear",
+      "ratchet",
+      "piston",
+      "hydraulic",
+      "pneumatic",
+      "servo"
     ],
     "cogs": [
       "cog"
@@ -12293,7 +13201,13 @@
       "collin"
     ],
     "collision": [
-      "collisions"
+      "collisions",
+      "crash",
+      "smash",
+      "shatter",
+      "wreck",
+      "crush",
+      "demolish"
     ],
     "collisions": [
       "collision"
@@ -12983,7 +13897,16 @@
       "crackling"
     ],
     "crack": [
-      "cracks"
+      "cracks",
+      "thunder",
+      "thunderclap",
+      "rumble",
+      "lightning",
+      "boom",
+      "ice",
+      "frost",
+      "freeze",
+      "shatter"
     ],
     "cracks": [
       "crack"
@@ -13029,7 +13952,13 @@
       "crasher"
     ],
     "crash": [
-      "crashes"
+      "crashes",
+      "smash",
+      "shatter",
+      "wreck",
+      "collision",
+      "crush",
+      "demolish"
     ],
     "crashes": [
       "crash",
@@ -13150,7 +14079,14 @@
       "crickes"
     ],
     "cricket": [
-      "crickets"
+      "crickets",
+      "insect",
+      "cicada",
+      "bee",
+      "wasp",
+      "fly",
+      "mosquito",
+      "swarm"
     ],
     "crickets": [
       "cricket"
@@ -13328,7 +14264,13 @@
       "crumples"
     ],
     "crunch": [
-      "crunches"
+      "crunches",
+      "ice",
+      "frost",
+      "freeze",
+      "crack",
+      "shatter",
+      "glacier"
     ],
     "crunches": [
       "crunch",
@@ -13350,7 +14292,13 @@
       "crusher"
     ],
     "crush": [
-      "crushes"
+      "crushes",
+      "crash",
+      "smash",
+      "shatter",
+      "wreck",
+      "collision",
+      "demolish"
     ],
     "crushes": [
       "crush"
@@ -13561,7 +14509,13 @@
       "cuv"
     ],
     "cyborg": [
-      "cyborgs"
+      "cyborgs",
+      "robot",
+      "droid",
+      "mech",
+      "android",
+      "actuator",
+      "whir"
     ],
     "cyborgs": [
       "cyborg"
@@ -13583,7 +14537,13 @@
       "cylinder"
     ],
     "cymbal": [
-      "cymbals"
+      "cymbals",
+      "drum",
+      "percussion",
+      "snare",
+      "timpani",
+      "strike",
+      "roll"
     ],
     "cymbals": [
       "cymbal"
@@ -13958,7 +14918,13 @@
       "detect"
     ],
     "detonation": [
-      "detonations"
+      "detonations",
+      "explosion",
+      "blast",
+      "boom",
+      "burst",
+      "eruption",
+      "implosion"
     ],
     "detonations": [
       "detonation"
@@ -13988,7 +14954,14 @@
       "devil"
     ],
     "dial": [
-      "dials"
+      "dials",
+      "switch",
+      "button",
+      "toggle",
+      "lever",
+      "knob",
+      "relay",
+      "snap"
     ],
     "dials": [
       "dial"
@@ -14088,7 +15061,16 @@
       "dingo"
     ],
     "ding": [
-      "dings"
+      "dings",
+      "ui",
+      "interface",
+      "notification",
+      "alert",
+      "ping",
+      "pop",
+      "blip",
+      "chirp",
+      "bell"
     ],
     "dings": [
       "ding"
@@ -14304,7 +15286,11 @@
       "dive"
     ],
     "dive": [
-      "dives"
+      "dives",
+      "underwater",
+      "submerge",
+      "immerse",
+      "muffled"
     ],
     "divider": [
       "dividers"
@@ -14527,7 +15513,14 @@
       "downward"
     ],
     "draft": [
-      "drafts"
+      "drafts",
+      "wind",
+      "breeze",
+      "gust",
+      "gale",
+      "howl",
+      "whoosh",
+      "zephyr"
     ],
     "drafts": [
       "draft"
@@ -14630,13 +15623,26 @@
       "drifter"
     ],
     "drift": [
-      "drifts"
+      "drifts",
+      "tire",
+      "skid",
+      "screech",
+      "brake",
+      "squeal",
+      "peel"
     ],
     "drifts": [
       "drift"
     ],
     "drill": [
-      "drills"
+      "drills",
+      "saw",
+      "hammer",
+      "wrench",
+      "grind",
+      "weld",
+      "sand",
+      "chisel"
     ],
     "drills": [
       "drill"
@@ -14673,7 +15679,13 @@
       "drives"
     ],
     "drizzle": [
-      "drizzles"
+      "drizzles",
+      "rain",
+      "downpour",
+      "shower",
+      "sprinkle",
+      "storm",
+      "deluge"
     ],
     "drizzles": [
       "drizzle"
@@ -14685,7 +15697,13 @@
       "drm"
     ],
     "droid": [
-      "droids"
+      "droids",
+      "robot",
+      "mech",
+      "cyborg",
+      "android",
+      "actuator",
+      "whir"
     ],
     "droids": [
       "droid"
@@ -14698,7 +15716,15 @@
       "drone"
     ],
     "droplet": [
-      "droplets"
+      "droplets",
+      "water",
+      "splash",
+      "drip",
+      "trickle",
+      "pour",
+      "gush",
+      "flow",
+      "stream"
     ],
     "droplets": [
       "droplet"
@@ -14714,7 +15740,12 @@
       "droppes"
     ],
     "drop": [
-      "drops"
+      "drops",
+      "fall",
+      "tumble",
+      "collapse",
+      "plunge",
+      "topple"
     ],
     "drops": [
       "drop"
@@ -14750,7 +15781,13 @@
       "drumloop"
     ],
     "drum": [
-      "drums"
+      "drums",
+      "percussion",
+      "cymbal",
+      "snare",
+      "timpani",
+      "strike",
+      "roll"
     ],
     "drums": [
       "drum"
@@ -15218,7 +16255,16 @@
       "engine"
     ],
     "engine": [
-      "engines"
+      "engines",
+      "car",
+      "vehicle",
+      "auto",
+      "sedan",
+      "truck",
+      "van",
+      "motor",
+      "rev",
+      "idle"
     ],
     "engins": [
       "engin"
@@ -15288,7 +16334,13 @@
       "envelope"
     ],
     "environment": [
-      "environments"
+      "environments",
+      "ambience",
+      "atmosphere",
+      "background",
+      "roomtone",
+      "drone",
+      "bed"
     ],
     "environments": [
       "environment"
@@ -15325,13 +16377,27 @@
       "eraser"
     ],
     "error": [
-      "errors"
+      "errors",
+      "warning",
+      "deny",
+      "reject",
+      "confirm",
+      "accept",
+      "select",
+      "hover",
+      "scroll"
     ],
     "errors": [
       "error"
     ],
     "eruption": [
-      "eruptions"
+      "eruptions",
+      "explosion",
+      "blast",
+      "detonation",
+      "boom",
+      "burst",
+      "implosion"
     ],
     "eruptions": [
       "eruption"
@@ -15498,7 +16564,15 @@
       "exhale"
     ],
     "exhale": [
-      "exhales"
+      "exhales",
+      "heartbeat",
+      "pulse",
+      "throb",
+      "breath",
+      "gasp",
+      "pant",
+      "sigh",
+      "inhale"
     ],
     "exhau": [
       "exhaus"
@@ -15643,7 +16717,13 @@
       "eye"
     ],
     "fabric": [
-      "fabrics"
+      "fabrics",
+      "cloth",
+      "rustle",
+      "flutter",
+      "flap",
+      "brush",
+      "rub"
     ],
     "fabrics": [
       "fabric"
@@ -15729,7 +16809,12 @@
       "falkland"
     ],
     "fall": [
-      "falls"
+      "falls",
+      "drop",
+      "tumble",
+      "collapse",
+      "plunge",
+      "topple"
     ],
     "falls": [
       "fall"
@@ -16269,7 +17354,14 @@
       "flame"
     ],
     "flame": [
-      "flames"
+      "flames",
+      "fire",
+      "blaze",
+      "inferno",
+      "crackle",
+      "torch",
+      "burn",
+      "ignite"
     ],
     "flamethrower": [
       "flamethrowers"
@@ -16405,7 +17497,14 @@
     "fly": [
       "flies",
       "flyes",
-      "flys"
+      "flys",
+      "insect",
+      "cricket",
+      "cicada",
+      "bee",
+      "wasp",
+      "mosquito",
+      "swarm"
     ],
     "flies": [
       "fly",
@@ -16451,7 +17550,15 @@
       "float"
     ],
     "flock": [
-      "flocks"
+      "flocks",
+      "bird",
+      "chirp",
+      "tweet",
+      "squawk",
+      "crow",
+      "caw",
+      "flap",
+      "wing"
     ],
     "flocks": [
       "flock"
@@ -16549,7 +17656,16 @@
       "flutter"
     ],
     "flyby": [
-      "flybys"
+      "flybys",
+      "whoosh",
+      "swoosh",
+      "swish",
+      "whip",
+      "whir",
+      "passby",
+      "sweep",
+      "airplane",
+      "aircraft"
     ],
     "flybys": [
       "flyby"
@@ -16682,7 +17798,16 @@
       "foot"
     ],
     "footstep": [
-      "footsteps"
+      "footsteps",
+      "step",
+      "walk",
+      "run",
+      "jog",
+      "sprint",
+      "march",
+      "stomp",
+      "pace",
+      "stride"
     ],
     "footstomp": [
       "footstomps"
@@ -16839,7 +17964,15 @@
       "fracture"
     ],
     "fracture": [
-      "fractures"
+      "fractures",
+      "break",
+      "snap",
+      "crack",
+      "split",
+      "splinter",
+      "rupture",
+      "tear",
+      "rip"
     ],
     "fragment": [
       "fragments"
@@ -16899,7 +18032,13 @@
       "freeze"
     ],
     "freeze": [
-      "freezes"
+      "freezes",
+      "ice",
+      "frost",
+      "crack",
+      "shatter",
+      "crunch",
+      "glacier"
     ],
     "freqency": [
       "freqencies"
@@ -17154,7 +18293,12 @@
       "gallon"
     ],
     "gallop": [
-      "gallops"
+      "gallops",
+      "horse",
+      "trot",
+      "neigh",
+      "whinny",
+      "hoof"
     ],
     "gallops": [
       "gallop"
@@ -17252,7 +18396,16 @@
       "gasket"
     ],
     "gasp": [
-      "gasps"
+      "gasps",
+      "heartbeat",
+      "pulse",
+      "throb",
+      "breath",
+      "pant",
+      "sigh",
+      "inhale",
+      "exhale",
+      "crowd"
     ],
     "gasps": [
       "gasp"
@@ -17295,7 +18448,15 @@
       "gazelle"
     ],
     "gear": [
-      "gears"
+      "gears",
+      "machine",
+      "machinery",
+      "cog",
+      "ratchet",
+      "piston",
+      "hydraulic",
+      "pneumatic",
+      "servo"
     ],
     "gearshift": [
       "gearshifts"
@@ -17456,7 +18617,13 @@
       "gizmo"
     ],
     "glacier": [
-      "glaciers"
+      "glaciers",
+      "ice",
+      "frost",
+      "freeze",
+      "crack",
+      "shatter",
+      "crunch"
     ],
     "glaciers": [
       "glacier"
@@ -17546,7 +18713,12 @@
       "glub"
     ],
     "glug": [
-      "glugs"
+      "glugs",
+      "bubble",
+      "fizz",
+      "gurgle",
+      "boil",
+      "simmer"
     ],
     "glugs": [
       "glug"
@@ -17787,7 +18959,12 @@
       "grate"
     ],
     "grate": [
-      "grates"
+      "grates",
+      "creak",
+      "squeak",
+      "groan",
+      "moan",
+      "scrape"
     ],
     "grating": [
       "gratings"
@@ -17878,7 +19055,14 @@
       "grinder"
     ],
     "grind": [
-      "grinds"
+      "grinds",
+      "drill",
+      "saw",
+      "hammer",
+      "wrench",
+      "weld",
+      "sand",
+      "chisel"
     ],
     "grinds": [
       "grind"
@@ -17896,7 +19080,12 @@
       "grit"
     ],
     "groan": [
-      "groans"
+      "groans",
+      "creak",
+      "squeak",
+      "moan",
+      "scrape",
+      "grate"
     ],
     "groans": [
       "groan"
@@ -17950,7 +19139,13 @@
       "grove"
     ],
     "growl": [
-      "growls"
+      "growls",
+      "dog",
+      "bark",
+      "howl",
+      "whine",
+      "yelp",
+      "snarl"
     ],
     "growls": [
       "growl"
@@ -18062,7 +19257,15 @@
       "gumball"
     ],
     "gunshot": [
-      "gunshots"
+      "gunshots",
+      "shot",
+      "gunfire",
+      "rifle",
+      "pistol",
+      "shotgun",
+      "cannon",
+      "shell",
+      "ricochet"
     ],
     "gunshots": [
       "gunshot"
@@ -18087,7 +19290,12 @@
       "gurgle"
     ],
     "gurgle": [
-      "gurgles"
+      "gurgles",
+      "bubble",
+      "fizz",
+      "boil",
+      "simmer",
+      "glug"
     ],
     "gurney": [
       "gurneys"
@@ -18096,7 +19304,15 @@
       "gurney"
     ],
     "gush": [
-      "gushes"
+      "gushes",
+      "water",
+      "splash",
+      "drip",
+      "droplet",
+      "trickle",
+      "pour",
+      "flow",
+      "stream"
     ],
     "gushes": [
       "gush"
@@ -18224,7 +19440,14 @@
       "hammering"
     ],
     "hammer": [
-      "hammers"
+      "hammers",
+      "drill",
+      "saw",
+      "wrench",
+      "grind",
+      "weld",
+      "sand",
+      "chisel"
     ],
     "hammers": [
       "hammer"
@@ -18390,7 +19613,14 @@
       "harvest"
     ],
     "hatch": [
-      "hatches"
+      "hatches",
+      "door",
+      "gate",
+      "portal",
+      "slam",
+      "latch",
+      "bolt",
+      "hinge"
     ],
     "hatches": [
       "hatch"
@@ -18693,7 +19923,14 @@
       "hinge"
     ],
     "hinge": [
-      "hinges"
+      "hinges",
+      "door",
+      "gate",
+      "hatch",
+      "portal",
+      "slam",
+      "latch",
+      "bolt"
     ],
     "hint": [
       "hints"
@@ -18727,7 +19964,16 @@
       "hiss"
     ],
     "hit": [
-      "hits"
+      "hits",
+      "impact",
+      "strike",
+      "thud",
+      "thump",
+      "slam",
+      "bang",
+      "knock",
+      "pound",
+      "riser"
     ],
     "hits": [
       "hit"
@@ -18817,7 +20063,13 @@
       "honeyeater"
     ],
     "honk": [
-      "honks"
+      "honks",
+      "horn",
+      "beep",
+      "klaxon",
+      "siren",
+      "alarm",
+      "chime"
     ],
     "honks": [
       "honk"
@@ -18826,7 +20078,12 @@
       "hood"
     ],
     "hoof": [
-      "hoofs"
+      "hoofs",
+      "horse",
+      "gallop",
+      "trot",
+      "neigh",
+      "whinny"
     ],
     "hoofs": [
       "hoof"
@@ -18992,7 +20249,15 @@
       "hoverfly"
     ],
     "hover": [
-      "hovers"
+      "hovers",
+      "error",
+      "warning",
+      "deny",
+      "reject",
+      "confirm",
+      "accept",
+      "select",
+      "scroll"
     ],
     "hovers": [
       "hover"
@@ -19010,7 +20275,16 @@
       "howler"
     ],
     "howl": [
-      "howls"
+      "howls",
+      "wind",
+      "breeze",
+      "gust",
+      "gale",
+      "draft",
+      "whoosh",
+      "zephyr",
+      "dog",
+      "bark"
     ],
     "howls": [
       "howl"
@@ -19113,7 +20387,15 @@
       "hump"
     ],
     "hum": [
-      "hums"
+      "hums",
+      "spark",
+      "arc",
+      "zap",
+      "buzz",
+      "electricity",
+      "static",
+      "shock",
+      "surge"
     ],
     "hums": [
       "hum"
@@ -19189,7 +20471,15 @@
       "hyaena"
     ],
     "hydraulic": [
-      "hydraulics"
+      "hydraulics",
+      "machine",
+      "machinery",
+      "gear",
+      "cog",
+      "ratchet",
+      "piston",
+      "pneumatic",
+      "servo"
     ],
     "hydraulics": [
       "hydraulic"
@@ -19262,7 +20552,16 @@
       "idle"
     ],
     "idle": [
-      "idles"
+      "idles",
+      "car",
+      "vehicle",
+      "auto",
+      "sedan",
+      "truck",
+      "van",
+      "engine",
+      "motor",
+      "rev"
     ],
     "ight": [
       "ights"
@@ -19351,7 +20650,13 @@
       "implode"
     ],
     "implosion": [
-      "implosions"
+      "implosions",
+      "explosion",
+      "blast",
+      "detonation",
+      "boom",
+      "burst",
+      "eruption"
     ],
     "implosions": [
       "implosion"
@@ -19495,7 +20800,15 @@
       "inhalation"
     ],
     "inhale": [
-      "inhales"
+      "inhales",
+      "heartbeat",
+      "pulse",
+      "throb",
+      "breath",
+      "gasp",
+      "pant",
+      "sigh",
+      "exhale"
     ],
     "inhales": [
       "inhale"
@@ -19645,7 +20958,14 @@
       "interference"
     ],
     "interference": [
-      "interferences"
+      "interferences",
+      "glitch",
+      "static",
+      "distortion",
+      "noise",
+      "telemetry",
+      "modem",
+      "data"
     ],
     "interfere": [
       "interferes"
@@ -19769,7 +21089,14 @@
       "ive"
     ],
     "jab": [
-      "jabs"
+      "jabs",
+      "punch",
+      "kick",
+      "slap",
+      "blow",
+      "bodyfall",
+      "wrestle",
+      "fight"
     ],
     "jabs": [
       "jab"
@@ -19968,7 +21295,16 @@
       "jogger"
     ],
     "jog": [
-      "jogs"
+      "jogs",
+      "footstep",
+      "step",
+      "walk",
+      "run",
+      "sprint",
+      "march",
+      "stomp",
+      "pace",
+      "stride"
     ],
     "jogs": [
       "jog"
@@ -20067,7 +21403,13 @@
       "jungle"
     ],
     "jungle": [
-      "jungles"
+      "jungles",
+      "forest",
+      "woods",
+      "nature",
+      "outdoor",
+      "meadow",
+      "wilderness"
     ],
     "junior": [
       "juniors"
@@ -20188,7 +21530,13 @@
       "keyboard"
     ],
     "key": [
-      "keys"
+      "keys",
+      "lock",
+      "unlock",
+      "deadbolt",
+      "padlock",
+      "click",
+      "clack"
     ],
     "keystroke": [
       "keystrokes"
@@ -20203,7 +21551,14 @@
       "kicker"
     ],
     "kick": [
-      "kicks"
+      "kicks",
+      "punch",
+      "slap",
+      "blow",
+      "jab",
+      "bodyfall",
+      "wrestle",
+      "fight"
     ],
     "kicks": [
       "kick"
@@ -20322,7 +21677,13 @@
       "klang"
     ],
     "klaxon": [
-      "klaxons"
+      "klaxons",
+      "horn",
+      "honk",
+      "beep",
+      "siren",
+      "alarm",
+      "chime"
     ],
     "klaxons": [
       "klaxon"
@@ -20369,7 +21730,14 @@
       "knight"
     ],
     "knob": [
-      "knobs"
+      "knobs",
+      "switch",
+      "button",
+      "toggle",
+      "lever",
+      "dial",
+      "relay",
+      "snap"
     ],
     "knobs": [
       "knob"
@@ -20530,7 +21898,15 @@
       "landes"
     ],
     "landing": [
-      "landings"
+      "landings",
+      "airplane",
+      "aircraft",
+      "jet",
+      "helicopter",
+      "chopper",
+      "propeller",
+      "flyby",
+      "takeoff"
     ],
     "landings": [
       "landing"
@@ -20636,7 +22012,13 @@
       "larry"
     ],
     "laser": [
-      "lasers"
+      "lasers",
+      "beam",
+      "blaster",
+      "phaser",
+      "plasma",
+      "ray",
+      "pulse"
     ],
     "lash": [
       "lashes"
@@ -20933,7 +22315,12 @@
       "lighter"
     ],
     "lightning": [
-      "lightnings"
+      "lightnings",
+      "thunder",
+      "thunderclap",
+      "rumble",
+      "crack",
+      "boom"
     ],
     "lightnings": [
       "lightning"
@@ -21129,7 +22516,13 @@
       "locomotive"
     ],
     "locomotive": [
-      "locomotives"
+      "locomotives",
+      "train",
+      "rail",
+      "subway",
+      "tram",
+      "track",
+      "whistle"
     ],
     "loco": [
       "locos"
@@ -21645,7 +23038,16 @@
       "marbles"
     ],
     "march": [
-      "marches"
+      "marches",
+      "footstep",
+      "step",
+      "walk",
+      "run",
+      "jog",
+      "sprint",
+      "stomp",
+      "pace",
+      "stride"
     ],
     "marches": [
       "march",
@@ -21858,7 +23260,13 @@
       "meadowlark"
     ],
     "meadow": [
-      "meadows"
+      "meadows",
+      "forest",
+      "woods",
+      "jungle",
+      "nature",
+      "outdoor",
+      "wilderness"
     ],
     "meadows": [
       "meadow"
@@ -21983,7 +23391,11 @@
       "menu"
     ],
     "meow": [
-      "meows"
+      "meows",
+      "cat",
+      "purr",
+      "hiss",
+      "yowl"
     ],
     "meows": [
       "meow"
@@ -22262,7 +23674,12 @@
       "mixe"
     ],
     "moan": [
-      "moans"
+      "moans",
+      "creak",
+      "squeak",
+      "groan",
+      "scrape",
+      "grate"
     ],
     "moans": [
       "moan"
@@ -22471,7 +23888,14 @@
     ],
     "mosquito": [
       "mosquitoes",
-      "mosquitos"
+      "mosquitos",
+      "insect",
+      "cricket",
+      "cicada",
+      "bee",
+      "wasp",
+      "fly",
+      "swarm"
     ],
     "mosquitoes": [
       "mosquito"
@@ -22529,7 +23953,16 @@
       "motorcycle"
     ],
     "motor": [
-      "motors"
+      "motors",
+      "car",
+      "vehicle",
+      "auto",
+      "sedan",
+      "truck",
+      "van",
+      "engine",
+      "rev",
+      "idle"
     ],
     "motorway": [
       "motorways"
@@ -22701,7 +24134,14 @@
       "murmer"
     ],
     "murmur": [
-      "murmurs"
+      "murmurs",
+      "crowd",
+      "audience",
+      "applause",
+      "cheer",
+      "chatter",
+      "laughter",
+      "gasp"
     ],
     "murmurs": [
       "murmur"
@@ -22885,7 +24325,12 @@
       "neighbour"
     ],
     "neigh": [
-      "neighs"
+      "neighs",
+      "horse",
+      "gallop",
+      "trot",
+      "whinny",
+      "hoof"
     ],
     "neighs": [
       "neigh"
@@ -23068,7 +24513,14 @@
       "noise"
     ],
     "noise": [
-      "noises"
+      "noises",
+      "glitch",
+      "static",
+      "distortion",
+      "interference",
+      "telemetry",
+      "modem",
+      "data"
     ],
     "noodle": [
       "noodles"
@@ -23115,7 +24567,15 @@
       "notes"
     ],
     "notification": [
-      "notifications"
+      "notifications",
+      "ui",
+      "interface",
+      "alert",
+      "ping",
+      "ding",
+      "pop",
+      "blip",
+      "chirp"
     ],
     "notifications": [
       "notification"
@@ -23195,7 +24655,14 @@
       "oak"
     ],
     "oar": [
-      "oars"
+      "oars",
+      "boat",
+      "ship",
+      "vessel",
+      "yacht",
+      "motorboat",
+      "paddle",
+      "anchor"
     ],
     "oars": [
       "oar"
@@ -23574,7 +25041,13 @@
       "outburst"
     ],
     "outdoor": [
-      "outdoors"
+      "outdoors",
+      "forest",
+      "woods",
+      "jungle",
+      "nature",
+      "meadow",
+      "wilderness"
     ],
     "outdoors": [
       "outdoor"
@@ -23634,7 +25107,13 @@
       "overlap"
     ],
     "overload": [
-      "overloads"
+      "overloads",
+      "powerup",
+      "powerdown",
+      "charge",
+      "boot",
+      "shutdown",
+      "energize"
     ],
     "overloads": [
       "overload"
@@ -23701,7 +25180,16 @@
       "pace"
     ],
     "pace": [
-      "paces"
+      "paces",
+      "footstep",
+      "step",
+      "walk",
+      "run",
+      "jog",
+      "sprint",
+      "march",
+      "stomp",
+      "stride"
     ],
     "packet": [
       "packets"
@@ -23728,7 +25216,14 @@
       "paddler"
     ],
     "paddle": [
-      "paddles"
+      "paddles",
+      "boat",
+      "ship",
+      "vessel",
+      "yacht",
+      "motorboat",
+      "oar",
+      "anchor"
     ],
     "paddles": [
       "paddle"
@@ -23740,7 +25235,13 @@
       "paddyfield"
     ],
     "padlock": [
-      "padlocks"
+      "padlocks",
+      "lock",
+      "unlock",
+      "key",
+      "deadbolt",
+      "click",
+      "clack"
     ],
     "padlocks": [
       "padlock"
@@ -23853,7 +25354,15 @@
       "pantograph"
     ],
     "pant": [
-      "pants"
+      "pants",
+      "heartbeat",
+      "pulse",
+      "throb",
+      "breath",
+      "gasp",
+      "sigh",
+      "inhale",
+      "exhale"
     ],
     "pants": [
       "pant"
@@ -23989,7 +25498,14 @@
       "passanger"
     ],
     "passby": [
-      "passbys"
+      "passbys",
+      "whoosh",
+      "swoosh",
+      "swish",
+      "whip",
+      "whir",
+      "flyby",
+      "sweep"
     ],
     "passbys": [
       "passby"
@@ -24197,7 +25713,13 @@
       "pedestrian"
     ],
     "peel": [
-      "peels"
+      "peels",
+      "tire",
+      "skid",
+      "screech",
+      "drift",
+      "brake",
+      "squeal"
     ],
     "peels": [
       "peel"
@@ -24392,7 +25914,13 @@
       "phases"
     ],
     "phaser": [
-      "phasers"
+      "phasers",
+      "laser",
+      "beam",
+      "blaster",
+      "plasma",
+      "ray",
+      "pulse"
     ],
     "phasers": [
       "phaser"
@@ -24610,7 +26138,15 @@
       "pines"
     ],
     "ping": [
-      "pings"
+      "pings",
+      "ui",
+      "interface",
+      "notification",
+      "alert",
+      "ding",
+      "pop",
+      "blip",
+      "chirp"
     ],
     "pings": [
       "ping"
@@ -24672,7 +26208,15 @@
       "pistol"
     ],
     "piston": [
-      "pistons"
+      "pistons",
+      "machine",
+      "machinery",
+      "gear",
+      "cog",
+      "ratchet",
+      "hydraulic",
+      "pneumatic",
+      "servo"
     ],
     "pistons": [
       "piston"
@@ -24854,7 +26398,12 @@
       "plunger"
     ],
     "plunge": [
-      "plunges"
+      "plunges",
+      "fall",
+      "drop",
+      "tumble",
+      "collapse",
+      "topple"
     ],
     "plunges": [
       "plunge"
@@ -25005,7 +26554,14 @@
       "population"
     ],
     "portal": [
-      "portals"
+      "portals",
+      "door",
+      "gate",
+      "hatch",
+      "slam",
+      "latch",
+      "bolt",
+      "hinge"
     ],
     "portals": [
       "portal"
@@ -25087,7 +26643,15 @@
       "pounder"
     ],
     "pound": [
-      "pounds"
+      "pounds",
+      "impact",
+      "hit",
+      "strike",
+      "thud",
+      "thump",
+      "slam",
+      "bang",
+      "knock"
     ],
     "pounds": [
       "pound"
@@ -25396,7 +26960,15 @@
       "prom"
     ],
     "propeller": [
-      "propellers"
+      "propellers",
+      "airplane",
+      "aircraft",
+      "jet",
+      "helicopter",
+      "chopper",
+      "flyby",
+      "takeoff",
+      "landing"
     ],
     "propellers": [
       "propeller"
@@ -25542,7 +27114,16 @@
       "pulse"
     ],
     "pulse": [
-      "pulses"
+      "pulses",
+      "heartbeat",
+      "throb",
+      "breath",
+      "gasp",
+      "pant",
+      "sigh",
+      "inhale",
+      "exhale",
+      "laser"
     ],
     "pulsing": [
       "pulsings"
@@ -25554,7 +27135,14 @@
       "pump"
     ],
     "punch": [
-      "punches"
+      "punches",
+      "kick",
+      "slap",
+      "blow",
+      "jab",
+      "bodyfall",
+      "wrestle",
+      "fight"
     ],
     "punches": [
       "punch",
@@ -25614,7 +27202,11 @@
       "purposes"
     ],
     "purr": [
-      "purrs"
+      "purrs",
+      "cat",
+      "meow",
+      "hiss",
+      "yowl"
     ],
     "purrs": [
       "purr"
@@ -25812,7 +27404,13 @@
       "railing"
     ],
     "rail": [
-      "rails"
+      "rails",
+      "train",
+      "locomotive",
+      "subway",
+      "tram",
+      "track",
+      "whistle"
     ],
     "rails": [
       "rail"
@@ -26004,7 +27602,13 @@
       "rayadito"
     ],
     "ray": [
-      "rays"
+      "rays",
+      "laser",
+      "beam",
+      "blaster",
+      "phaser",
+      "plasma",
+      "pulse"
     ],
     "rays": [
       "ray"
@@ -26255,7 +27859,15 @@
       "rein"
     ],
     "reject": [
-      "rejects"
+      "rejects",
+      "error",
+      "warning",
+      "deny",
+      "confirm",
+      "accept",
+      "select",
+      "hover",
+      "scroll"
     ],
     "rejects": [
       "reject"
@@ -26577,7 +28189,16 @@
       "revolves"
     ],
     "rev": [
-      "revs"
+      "revs",
+      "car",
+      "vehicle",
+      "auto",
+      "sedan",
+      "truck",
+      "van",
+      "engine",
+      "motor",
+      "idle"
     ],
     "revs": [
       "rev"
@@ -26707,7 +28328,13 @@
       "ringout"
     ],
     "ring": [
-      "rings"
+      "rings",
+      "bell",
+      "chime",
+      "gong",
+      "toll",
+      "ding",
+      "resonator"
     ],
     "rings": [
       "ring"
@@ -26750,7 +28377,13 @@
       "ripple"
     ],
     "ripple": [
-      "ripples"
+      "ripples",
+      "wave",
+      "surf",
+      "tide",
+      "swell",
+      "foam",
+      "wash"
     ],
     "rips": [
       "rip"
@@ -26823,7 +28456,13 @@
       "roadway"
     ],
     "roar": [
-      "roars"
+      "roars",
+      "monster",
+      "creature",
+      "beast",
+      "screech",
+      "shriek",
+      "snort"
     ],
     "roars": [
       "roar"
@@ -26841,7 +28480,13 @@
       "robotic"
     ],
     "robot": [
-      "robots"
+      "robots",
+      "droid",
+      "mech",
+      "cyborg",
+      "android",
+      "actuator",
+      "whir"
     ],
     "rocker": [
       "rockers"
@@ -26916,7 +28561,13 @@
       "rollover"
     ],
     "roll": [
-      "rolls"
+      "rolls",
+      "drum",
+      "percussion",
+      "cymbal",
+      "snare",
+      "timpani",
+      "strike"
     ],
     "rolls": [
       "roll"
@@ -26977,7 +28628,13 @@
       "roomtone"
     ],
     "roomtone": [
-      "roomtones"
+      "roomtones",
+      "ambience",
+      "atmosphere",
+      "background",
+      "drone",
+      "bed",
+      "environment"
     ],
     "roo": [
       "roos"
@@ -27005,7 +28662,12 @@
       "rope"
     ],
     "rotate": [
-      "rotates"
+      "rotates",
+      "spin",
+      "whirl",
+      "twirl",
+      "vortex",
+      "spiral"
     ],
     "rotates": [
       "rotate"
@@ -27100,7 +28762,13 @@
       "rubbes"
     ],
     "rub": [
-      "rubs"
+      "rubs",
+      "cloth",
+      "fabric",
+      "rustle",
+      "flutter",
+      "flap",
+      "brush"
     ],
     "rubs": [
       "rub"
@@ -27156,7 +28824,15 @@
     ],
     "run": [
       "runes",
-      "runs"
+      "runs",
+      "footstep",
+      "step",
+      "walk",
+      "jog",
+      "sprint",
+      "march",
+      "stomp",
+      "pace"
     ],
     "runes": [
       "run",
@@ -27194,7 +28870,13 @@
       "rustle"
     ],
     "rustle": [
-      "rustles"
+      "rustles",
+      "cloth",
+      "fabric",
+      "flutter",
+      "flap",
+      "brush",
+      "rub"
     ],
     "rustling": [
       "rustlings"
@@ -27323,7 +29005,14 @@
       "sandpiper"
     ],
     "sand": [
-      "sands"
+      "sands",
+      "drill",
+      "saw",
+      "hammer",
+      "wrench",
+      "grind",
+      "weld",
+      "chisel"
     ],
     "sands": [
       "sand"
@@ -27389,7 +29078,14 @@
       "sawblade"
     ],
     "saw": [
-      "saws"
+      "saws",
+      "drill",
+      "hammer",
+      "wrench",
+      "grind",
+      "weld",
+      "sand",
+      "chisel"
     ],
     "saws": [
       "saw"
@@ -27516,7 +29212,12 @@
     ],
     "scrape": [
       "scrapees",
-      "scrapes"
+      "scrapes",
+      "creak",
+      "squeak",
+      "groan",
+      "moan",
+      "grate"
     ],
     "scrapees": [
       "scrape"
@@ -27564,7 +29265,16 @@
       "scream"
     ],
     "screech": [
-      "screeches"
+      "screeches",
+      "tire",
+      "skid",
+      "drift",
+      "brake",
+      "squeal",
+      "peel",
+      "monster",
+      "creature",
+      "beast"
     ],
     "screeches": [
       "screech"
@@ -27594,7 +29304,15 @@
       "scribble"
     ],
     "scroll": [
-      "scrolls"
+      "scrolls",
+      "error",
+      "warning",
+      "deny",
+      "reject",
+      "confirm",
+      "accept",
+      "select",
+      "hover"
     ],
     "scrolls": [
       "scroll"
@@ -27757,7 +29475,16 @@
       "secures"
     ],
     "sedan": [
-      "sedans"
+      "sedans",
+      "car",
+      "vehicle",
+      "auto",
+      "truck",
+      "van",
+      "engine",
+      "motor",
+      "rev",
+      "idle"
     ],
     "sedans": [
       "sedan"
@@ -27805,7 +29532,15 @@
       "seize"
     ],
     "select": [
-      "selects"
+      "selects",
+      "error",
+      "warning",
+      "deny",
+      "reject",
+      "confirm",
+      "accept",
+      "hover",
+      "scroll"
     ],
     "selects": [
       "select"
@@ -28067,7 +29802,16 @@
       "sharp"
     ],
     "shatter": [
-      "shatters"
+      "shatters",
+      "ice",
+      "frost",
+      "freeze",
+      "crack",
+      "crunch",
+      "glacier",
+      "crash",
+      "smash",
+      "wreck"
     ],
     "shatters": [
       "shatter"
@@ -28212,7 +29956,15 @@
       "shiver"
     ],
     "shock": [
-      "shocks"
+      "shocks",
+      "spark",
+      "arc",
+      "zap",
+      "buzz",
+      "hum",
+      "electricity",
+      "static",
+      "surge"
     ],
     "shocks": [
       "shock"
@@ -28283,7 +30035,15 @@
       "shotgun"
     ],
     "shot": [
-      "shots"
+      "shots",
+      "gunshot",
+      "gunfire",
+      "rifle",
+      "pistol",
+      "shotgun",
+      "cannon",
+      "shell",
+      "ricochet"
     ],
     "shots": [
       "shot"
@@ -28317,7 +30077,13 @@
       "shoves"
     ],
     "shower": [
-      "showers"
+      "showers",
+      "rain",
+      "drizzle",
+      "downpour",
+      "sprinkle",
+      "storm",
+      "deluge"
     ],
     "showers": [
       "shower"
@@ -28347,7 +30113,13 @@
       "shrew"
     ],
     "shriek": [
-      "shrieks"
+      "shrieks",
+      "monster",
+      "creature",
+      "beast",
+      "roar",
+      "screech",
+      "snort"
     ],
     "shrieks": [
       "shriek"
@@ -28481,7 +30253,15 @@
       "sift"
     ],
     "sigh": [
-      "sighs"
+      "sighs",
+      "heartbeat",
+      "pulse",
+      "throb",
+      "breath",
+      "gasp",
+      "pant",
+      "inhale",
+      "exhale"
     ],
     "sighs": [
       "sigh"
@@ -28766,13 +30546,29 @@
       "slab"
     ],
     "slam": [
-      "slams"
+      "slams",
+      "impact",
+      "hit",
+      "strike",
+      "thud",
+      "thump",
+      "bang",
+      "knock",
+      "pound",
+      "door"
     ],
     "slams": [
       "slam"
     ],
     "slap": [
-      "slaps"
+      "slaps",
+      "punch",
+      "kick",
+      "blow",
+      "jab",
+      "bodyfall",
+      "wrestle",
+      "fight"
     ],
     "slaps": [
       "slap"
@@ -28784,7 +30580,15 @@
       "slapshot"
     ],
     "slash": [
-      "slashes"
+      "slashes",
+      "sword",
+      "blade",
+      "slice",
+      "stab",
+      "parry",
+      "clang",
+      "unsheathe",
+      "swish"
     ],
     "slashes": [
       "slash"
@@ -28827,7 +30631,15 @@
       "slice"
     ],
     "slice": [
-      "slices"
+      "slices",
+      "sword",
+      "blade",
+      "slash",
+      "stab",
+      "parry",
+      "clang",
+      "unsheathe",
+      "swish"
     ],
     "slider": [
       "sliders"
@@ -28963,7 +30775,13 @@
       "smart"
     ],
     "smash": [
-      "smashes"
+      "smashes",
+      "crash",
+      "shatter",
+      "wreck",
+      "collision",
+      "crush",
+      "demolish"
     ],
     "smashes": [
       "smash"
@@ -29009,7 +30827,16 @@
       "snakes"
     ],
     "snap": [
-      "snaps"
+      "snaps",
+      "break",
+      "crack",
+      "fracture",
+      "split",
+      "splinter",
+      "rupture",
+      "tear",
+      "rip",
+      "switch"
     ],
     "snaps": [
       "snap"
@@ -29022,10 +30849,22 @@
       "snare"
     ],
     "snare": [
-      "snares"
+      "snares",
+      "drum",
+      "percussion",
+      "cymbal",
+      "timpani",
+      "strike",
+      "roll"
     ],
     "snarl": [
-      "snarls"
+      "snarls",
+      "dog",
+      "bark",
+      "growl",
+      "howl",
+      "whine",
+      "yelp"
     ],
     "snarls": [
       "snarl"
@@ -29102,7 +30941,13 @@
       "snorting"
     ],
     "snort": [
-      "snorts"
+      "snorts",
+      "monster",
+      "creature",
+      "beast",
+      "roar",
+      "screech",
+      "shriek"
     ],
     "snorts": [
       "snort"
@@ -29278,7 +31123,15 @@
       "sow"
     ],
     "spacecraft": [
-      "spacecrafts"
+      "spacecrafts",
+      "scifi",
+      "futuristic",
+      "cyber",
+      "synth",
+      "alien",
+      "spaceship",
+      "warp",
+      "teleport"
     ],
     "spacecrafts": [
       "spacecraft"
@@ -29337,7 +31190,15 @@
       "sparkles"
     ],
     "spark": [
-      "sparks"
+      "sparks",
+      "arc",
+      "zap",
+      "buzz",
+      "hum",
+      "electricity",
+      "static",
+      "shock",
+      "surge"
     ],
     "sparrow": [
       "sparrows"
@@ -29485,13 +31346,23 @@
       "spinner"
     ],
     "spin": [
-      "spins"
+      "spins",
+      "whirl",
+      "rotate",
+      "twirl",
+      "vortex",
+      "spiral"
     ],
     "spins": [
       "spin"
     ],
     "spiral": [
-      "spirals"
+      "spirals",
+      "spin",
+      "whirl",
+      "rotate",
+      "twirl",
+      "vortex"
     ],
     "spirals": [
       "spiral"
@@ -29528,13 +31399,29 @@
       "splatter"
     ],
     "splinter": [
-      "splinters"
+      "splinters",
+      "break",
+      "snap",
+      "crack",
+      "fracture",
+      "split",
+      "rupture",
+      "tear",
+      "rip"
     ],
     "splinters": [
       "splinter"
     ],
     "split": [
-      "splits"
+      "splits",
+      "break",
+      "snap",
+      "crack",
+      "fracture",
+      "splinter",
+      "rupture",
+      "tear",
+      "rip"
     ],
     "splits": [
       "split"
@@ -29621,7 +31508,13 @@
       "sprinkler"
     ],
     "sprinkle": [
-      "sprinkles"
+      "sprinkles",
+      "rain",
+      "drizzle",
+      "downpour",
+      "shower",
+      "storm",
+      "deluge"
     ],
     "sprinkles": [
       "sprinkle"
@@ -29745,7 +31638,15 @@
       "squat"
     ],
     "squawk": [
-      "squawks"
+      "squawks",
+      "bird",
+      "chirp",
+      "tweet",
+      "crow",
+      "caw",
+      "flap",
+      "wing",
+      "flock"
     ],
     "squawks": [
       "squawk"
@@ -29772,7 +31673,13 @@
       "squeak"
     ],
     "squeal": [
-      "squeals"
+      "squeals",
+      "tire",
+      "skid",
+      "screech",
+      "drift",
+      "brake",
+      "peel"
     ],
     "squeals": [
       "squeal"
@@ -30092,7 +31999,16 @@
       "steppe"
     ],
     "step": [
-      "steps"
+      "steps",
+      "footstep",
+      "walk",
+      "run",
+      "jog",
+      "sprint",
+      "march",
+      "stomp",
+      "pace",
+      "stride"
     ],
     "steps": [
       "step"
@@ -30167,7 +32083,16 @@
       "stock"
     ],
     "stomp": [
-      "stomps"
+      "stomps",
+      "footstep",
+      "step",
+      "walk",
+      "run",
+      "jog",
+      "sprint",
+      "march",
+      "pace",
+      "stride"
     ],
     "stomps": [
       "stomp"
@@ -30283,7 +32208,15 @@
       "streamlet"
     ],
     "stream": [
-      "streams"
+      "streams",
+      "water",
+      "splash",
+      "drip",
+      "droplet",
+      "trickle",
+      "pour",
+      "gush",
+      "flow"
     ],
     "streams": [
       "stream"
@@ -30295,7 +32228,13 @@
       "streetcar"
     ],
     "street": [
-      "streets"
+      "streets",
+      "city",
+      "urban",
+      "traffic",
+      "downtown",
+      "alley",
+      "highway"
     ],
     "streets": [
       "street"
@@ -30354,7 +32293,16 @@
       "strike"
     ],
     "strike": [
-      "strikes"
+      "strikes",
+      "impact",
+      "hit",
+      "thud",
+      "thump",
+      "slam",
+      "bang",
+      "knock",
+      "pound",
+      "drum"
     ],
     "string": [
       "strings"
@@ -30476,7 +32424,11 @@
       "submarine"
     ],
     "submerge": [
-      "submerges"
+      "submerges",
+      "underwater",
+      "dive",
+      "immerse",
+      "muffled"
     ],
     "submerges": [
       "submerge"
@@ -30612,7 +32564,15 @@
       "surfaces"
     ],
     "surge": [
-      "surges"
+      "surges",
+      "spark",
+      "arc",
+      "zap",
+      "buzz",
+      "hum",
+      "electricity",
+      "static",
+      "shock"
     ],
     "surges": [
       "surge"
@@ -30663,7 +32623,14 @@
       "swan"
     ],
     "swarm": [
-      "swarms"
+      "swarms",
+      "insect",
+      "cricket",
+      "cicada",
+      "bee",
+      "wasp",
+      "fly",
+      "mosquito"
     ],
     "swarms": [
       "swarm"
@@ -30681,7 +32648,14 @@
       "sweeper"
     ],
     "sweep": [
-      "sweeps"
+      "sweeps",
+      "whoosh",
+      "swoosh",
+      "swish",
+      "whip",
+      "whir",
+      "flyby",
+      "passby"
     ],
     "sweeps": [
       "sweep"
@@ -30699,7 +32673,16 @@
       "sweetner"
     ],
     "swell": [
-      "swells"
+      "swells",
+      "wave",
+      "surf",
+      "tide",
+      "foam",
+      "ripple",
+      "wash",
+      "riser",
+      "stinger",
+      "hit"
     ],
     "swells": [
       "swell"
@@ -30811,7 +32794,14 @@
       "swoo"
     ],
     "swoosh": [
-      "swooshes"
+      "swooshes",
+      "whoosh",
+      "swish",
+      "whip",
+      "whir",
+      "flyby",
+      "passby",
+      "sweep"
     ],
     "swords": [
       "sword"
@@ -30830,7 +32820,15 @@
     ],
     "synth": [
       "synthes",
-      "synths"
+      "synths",
+      "scifi",
+      "futuristic",
+      "cyber",
+      "alien",
+      "spacecraft",
+      "spaceship",
+      "warp",
+      "teleport"
     ],
     "synthes": [
       "synth",
@@ -30947,7 +32945,15 @@
       "tain"
     ],
     "takeoff": [
-      "takeoffs"
+      "takeoffs",
+      "airplane",
+      "aircraft",
+      "jet",
+      "helicopter",
+      "chopper",
+      "propeller",
+      "flyby",
+      "landing"
     ],
     "takeoffs": [
       "takeoff"
@@ -31104,7 +33110,15 @@
       "teapot"
     ],
     "tear": [
-      "tears"
+      "tears",
+      "break",
+      "snap",
+      "crack",
+      "fracture",
+      "split",
+      "splinter",
+      "rupture",
+      "rip"
     ],
     "tears": [
       "tear"
@@ -31165,7 +33179,15 @@
       "telephone"
     ],
     "teleport": [
-      "teleports"
+      "teleports",
+      "scifi",
+      "futuristic",
+      "cyber",
+      "synth",
+      "alien",
+      "spacecraft",
+      "spaceship",
+      "warp"
     ],
     "teleports": [
       "teleport"
@@ -31248,7 +33270,13 @@
       "tenses"
     ],
     "tension": [
-      "tensions"
+      "tensions",
+      "riser",
+      "stinger",
+      "hit",
+      "swell",
+      "transition",
+      "braam"
     ],
     "tensions": [
       "tension"
@@ -31475,7 +33503,15 @@
       "threes"
     ],
     "throb": [
-      "throbs"
+      "throbs",
+      "heartbeat",
+      "pulse",
+      "breath",
+      "gasp",
+      "pant",
+      "sigh",
+      "inhale",
+      "exhale"
     ],
     "throbs": [
       "throb"
@@ -31545,13 +33581,29 @@
       "thudder"
     ],
     "thud": [
-      "thuds"
+      "thuds",
+      "impact",
+      "hit",
+      "strike",
+      "thump",
+      "slam",
+      "bang",
+      "knock",
+      "pound"
     ],
     "thuds": [
       "thud"
     ],
     "thump": [
-      "thumps"
+      "thumps",
+      "impact",
+      "hit",
+      "strike",
+      "thud",
+      "slam",
+      "bang",
+      "knock",
+      "pound"
     ],
     "thumps": [
       "thump"
@@ -31605,7 +33657,13 @@
       "tic"
     ],
     "tide": [
-      "tides"
+      "tides",
+      "wave",
+      "surf",
+      "swell",
+      "foam",
+      "ripple",
+      "wash"
     ],
     "tides": [
       "tide"
@@ -31688,7 +33746,13 @@
       "times"
     ],
     "timpani": [
-      "timpanis"
+      "timpanis",
+      "drum",
+      "percussion",
+      "cymbal",
+      "snare",
+      "strike",
+      "roll"
     ],
     "timpanis": [
       "timpani"
@@ -31805,7 +33869,12 @@
       "toboggan"
     ],
     "tock": [
-      "tocks"
+      "tocks",
+      "clock",
+      "tick",
+      "timer",
+      "pendulum",
+      "winding"
     ],
     "tocks": [
       "tock"
@@ -31823,7 +33892,14 @@
       "toe"
     ],
     "toggle": [
-      "toggles"
+      "toggles",
+      "switch",
+      "button",
+      "lever",
+      "dial",
+      "knob",
+      "relay",
+      "snap"
     ],
     "toggles": [
       "toggle"
@@ -31847,7 +33923,13 @@
       "tok"
     ],
     "toll": [
-      "tolls"
+      "tolls",
+      "bell",
+      "chime",
+      "gong",
+      "ring",
+      "ding",
+      "resonator"
     ],
     "tolls": [
       "toll"
@@ -31918,7 +34000,12 @@
       "toot"
     ],
     "topple": [
-      "topples"
+      "topples",
+      "fall",
+      "drop",
+      "tumble",
+      "collapse",
+      "plunge"
     ],
     "topples": [
       "topple"
@@ -32044,7 +34131,13 @@
       "tracer"
     ],
     "track": [
-      "tracks"
+      "tracks",
+      "train",
+      "locomotive",
+      "rail",
+      "subway",
+      "tram",
+      "whistle"
     ],
     "tracks": [
       "track"
@@ -32080,7 +34173,13 @@
       "trainer"
     ],
     "train": [
-      "trains"
+      "trains",
+      "locomotive",
+      "rail",
+      "subway",
+      "tram",
+      "track",
+      "whistle"
     ],
     "trams": [
       "tram"
@@ -32110,7 +34209,13 @@
       "transient"
     ],
     "transition": [
-      "transitions"
+      "transitions",
+      "riser",
+      "stinger",
+      "hit",
+      "swell",
+      "tension",
+      "braam"
     ],
     "transitions": [
       "transition"
@@ -32272,7 +34377,15 @@
       "trickle"
     ],
     "trickle": [
-      "trickles"
+      "trickles",
+      "water",
+      "splash",
+      "drip",
+      "droplet",
+      "pour",
+      "gush",
+      "flow",
+      "stream"
     ],
     "trick": [
       "tricks"
@@ -32403,7 +34516,12 @@
       "tropicbird"
     ],
     "trot": [
-      "trots"
+      "trots",
+      "horse",
+      "gallop",
+      "neigh",
+      "whinny",
+      "hoof"
     ],
     "trots": [
       "trot"
@@ -32502,7 +34620,12 @@
       "tumble"
     ],
     "tumble": [
-      "tumbles"
+      "tumbles",
+      "fall",
+      "drop",
+      "collapse",
+      "plunge",
+      "topple"
     ],
     "tuner": [
       "tuners"
@@ -32597,7 +34720,15 @@
       "twang"
     ],
     "tweet": [
-      "tweets"
+      "tweets",
+      "bird",
+      "chirp",
+      "squawk",
+      "crow",
+      "caw",
+      "flap",
+      "wing",
+      "flock"
     ],
     "tweets": [
       "tweet"
@@ -32625,7 +34756,12 @@
       "twip"
     ],
     "twirl": [
-      "twirls"
+      "twirls",
+      "spin",
+      "whirl",
+      "rotate",
+      "vortex",
+      "spiral"
     ],
     "twirls": [
       "twirl"
@@ -32792,7 +34928,13 @@
       "unload"
     ],
     "unlock": [
-      "unlocks"
+      "unlocks",
+      "lock",
+      "key",
+      "deadbolt",
+      "padlock",
+      "click",
+      "clack"
     ],
     "unlocks": [
       "unlock"
@@ -32957,7 +35099,16 @@
       "vanish"
     ],
     "van": [
-      "vans"
+      "vans",
+      "car",
+      "vehicle",
+      "auto",
+      "sedan",
+      "truck",
+      "engine",
+      "motor",
+      "rev",
+      "idle"
     ],
     "vans": [
       "van"
@@ -33080,7 +35231,14 @@
       "vesper"
     ],
     "vessel": [
-      "vessels"
+      "vessels",
+      "boat",
+      "ship",
+      "yacht",
+      "motorboat",
+      "oar",
+      "paddle",
+      "anchor"
     ],
     "vessels": [
       "vessel"
@@ -33350,7 +35508,16 @@
       "walker"
     ],
     "walk": [
-      "walks"
+      "walks",
+      "footstep",
+      "step",
+      "run",
+      "jog",
+      "sprint",
+      "march",
+      "stomp",
+      "pace",
+      "stride"
     ],
     "walks": [
       "walk"
@@ -33454,7 +35621,15 @@
       "warm"
     ],
     "warning": [
-      "warnings"
+      "warnings",
+      "error",
+      "deny",
+      "reject",
+      "confirm",
+      "accept",
+      "select",
+      "hover",
+      "scroll"
     ],
     "warnings": [
       "warning"
@@ -33472,7 +35647,15 @@
       "warplane"
     ],
     "warp": [
-      "warps"
+      "warps",
+      "scifi",
+      "futuristic",
+      "cyber",
+      "synth",
+      "alien",
+      "spacecraft",
+      "spaceship",
+      "teleport"
     ],
     "warps": [
       "warp"
@@ -33499,13 +35682,26 @@
       "washer"
     ],
     "wash": [
-      "washes"
+      "washes",
+      "wave",
+      "surf",
+      "tide",
+      "swell",
+      "foam",
+      "ripple"
     ],
     "washes": [
       "wash"
     ],
     "wasp": [
-      "wasps"
+      "wasps",
+      "insect",
+      "cricket",
+      "cicada",
+      "bee",
+      "fly",
+      "mosquito",
+      "swarm"
     ],
     "wasps": [
       "wasp"
@@ -33723,10 +35919,21 @@
       "whine"
     ],
     "whine": [
-      "whines"
+      "whines",
+      "dog",
+      "bark",
+      "growl",
+      "howl",
+      "yelp",
+      "snarl"
     ],
     "whinny": [
-      "whinnies"
+      "whinnies",
+      "horse",
+      "gallop",
+      "trot",
+      "neigh",
+      "hoof"
     ],
     "whinnies": [
       "whinny"
@@ -33759,7 +35966,12 @@
       "whip"
     ],
     "whirl": [
-      "whirls"
+      "whirls",
+      "spin",
+      "rotate",
+      "twirl",
+      "vortex",
+      "spiral"
     ],
     "whirls": [
       "whirl"
@@ -33771,7 +35983,16 @@
       "whirr"
     ],
     "whir": [
-      "whirs"
+      "whirs",
+      "whoosh",
+      "swoosh",
+      "swish",
+      "whip",
+      "flyby",
+      "passby",
+      "sweep",
+      "robot",
+      "droid"
     ],
     "whirs": [
       "whir"
@@ -33985,7 +36206,15 @@
       "wingflap"
     ],
     "wing": [
-      "wings"
+      "wings",
+      "bird",
+      "chirp",
+      "tweet",
+      "squawk",
+      "crow",
+      "caw",
+      "flap",
+      "flock"
     ],
     "winner": [
       "winners"
@@ -34120,7 +36349,13 @@
       "woodpigeon"
     ],
     "woods": [
-      "wood"
+      "wood",
+      "forest",
+      "jungle",
+      "nature",
+      "outdoor",
+      "meadow",
+      "wilderness"
     ],
     "woodwinds": [
       "woodwind"
@@ -34228,13 +36463,26 @@
       "wrap"
     ],
     "wreck": [
-      "wrecks"
+      "wrecks",
+      "crash",
+      "smash",
+      "shatter",
+      "collision",
+      "crush",
+      "demolish"
     ],
     "wrecks": [
       "wreck"
     ],
     "wrench": [
-      "wrenches"
+      "wrenches",
+      "drill",
+      "saw",
+      "hammer",
+      "grind",
+      "weld",
+      "sand",
+      "chisel"
     ],
     "wrenches": [
       "wrench"
@@ -34316,7 +36564,14 @@
       "xylophone"
     ],
     "yacht": [
-      "yachts"
+      "yachts",
+      "boat",
+      "ship",
+      "vessel",
+      "motorboat",
+      "oar",
+      "paddle",
+      "anchor"
     ],
     "yachts": [
       "yacht"
@@ -34388,7 +36643,13 @@
       "yell"
     ],
     "yelp": [
-      "yelps"
+      "yelps",
+      "dog",
+      "bark",
+      "growl",
+      "howl",
+      "whine",
+      "snarl"
     ],
     "yelps": [
       "yelp"
@@ -34422,7 +36683,11 @@
       "youth"
     ],
     "yowl": [
-      "yowls"
+      "yowls",
+      "cat",
+      "meow",
+      "purr",
+      "hiss"
     ],
     "yowls": [
       "yowl"
@@ -34437,7 +36702,14 @@
       "zebra"
     ],
     "zephyr": [
-      "zephyrs"
+      "zephyrs",
+      "wind",
+      "breeze",
+      "gust",
+      "gale",
+      "draft",
+      "howl",
+      "whoosh"
     ],
     "zephyrs": [
       "zephyr"
@@ -34489,6 +36761,373 @@
     ],
     "zulus": [
       "zulu"
+    ],
+    "gale": [
+      "wind",
+      "breeze",
+      "gust",
+      "draft",
+      "howl",
+      "whoosh",
+      "zephyr"
+    ],
+    "downpour": [
+      "rain",
+      "drizzle",
+      "shower",
+      "sprinkle",
+      "storm",
+      "deluge"
+    ],
+    "deluge": [
+      "rain",
+      "drizzle",
+      "downpour",
+      "shower",
+      "sprinkle",
+      "storm"
+    ],
+    "thunderclap": [
+      "thunder",
+      "rumble",
+      "lightning",
+      "crack",
+      "boom"
+    ],
+    "foam": [
+      "wave",
+      "surf",
+      "tide",
+      "swell",
+      "ripple",
+      "wash"
+    ],
+    "simmer": [
+      "bubble",
+      "fizz",
+      "gurgle",
+      "boil",
+      "glug"
+    ],
+    "immerse": [
+      "underwater",
+      "submerge",
+      "dive",
+      "muffled"
+    ],
+    "muffled": [
+      "underwater",
+      "submerge",
+      "dive",
+      "immerse"
+    ],
+    "blaze": [
+      "fire",
+      "flame",
+      "inferno",
+      "crackle",
+      "torch",
+      "burn",
+      "ignite"
+    ],
+    "inferno": [
+      "fire",
+      "flame",
+      "blaze",
+      "crackle",
+      "torch",
+      "burn",
+      "ignite"
+    ],
+    "frost": [
+      "ice",
+      "freeze",
+      "crack",
+      "shatter",
+      "crunch",
+      "glacier"
+    ],
+    "demolish": [
+      "crash",
+      "smash",
+      "shatter",
+      "wreck",
+      "collision",
+      "crush"
+    ],
+    "rupture": [
+      "break",
+      "snap",
+      "crack",
+      "fracture",
+      "split",
+      "splinter",
+      "tear",
+      "rip"
+    ],
+    "gunfire": [
+      "gunshot",
+      "shot",
+      "rifle",
+      "pistol",
+      "shotgun",
+      "cannon",
+      "shell",
+      "ricochet"
+    ],
+    "parry": [
+      "sword",
+      "blade",
+      "slash",
+      "slice",
+      "stab",
+      "clang",
+      "unsheathe",
+      "swish"
+    ],
+    "unsheathe": [
+      "sword",
+      "blade",
+      "slash",
+      "slice",
+      "stab",
+      "parry",
+      "clang",
+      "swish"
+    ],
+    "wrestle": [
+      "punch",
+      "kick",
+      "slap",
+      "blow",
+      "jab",
+      "bodyfall",
+      "fight"
+    ],
+    "vortex": [
+      "spin",
+      "whirl",
+      "rotate",
+      "twirl",
+      "spiral"
+    ],
+    "deadbolt": [
+      "lock",
+      "unlock",
+      "key",
+      "padlock",
+      "click",
+      "clack"
+    ],
+    "sprint": [
+      "footstep",
+      "step",
+      "walk",
+      "run",
+      "jog",
+      "march",
+      "stomp",
+      "pace",
+      "stride"
+    ],
+    "stride": [
+      "footstep",
+      "step",
+      "walk",
+      "run",
+      "jog",
+      "sprint",
+      "march",
+      "stomp",
+      "pace"
+    ],
+    "machinery": [
+      "machine",
+      "gear",
+      "cog",
+      "ratchet",
+      "piston",
+      "hydraulic",
+      "pneumatic",
+      "servo"
+    ],
+    "weld": [
+      "drill",
+      "saw",
+      "hammer",
+      "wrench",
+      "grind",
+      "sand",
+      "chisel"
+    ],
+    "pendulum": [
+      "clock",
+      "tick",
+      "tock",
+      "timer",
+      "winding"
+    ],
+    "winding": [
+      "clock",
+      "tick",
+      "tock",
+      "timer",
+      "pendulum"
+    ],
+    "plasma": [
+      "laser",
+      "beam",
+      "blaster",
+      "phaser",
+      "ray",
+      "pulse"
+    ],
+    "futuristic": [
+      "scifi",
+      "cyber",
+      "synth",
+      "alien",
+      "spacecraft",
+      "spaceship",
+      "warp",
+      "teleport"
+    ],
+    "cyber": [
+      "scifi",
+      "futuristic",
+      "synth",
+      "alien",
+      "spacecraft",
+      "spaceship",
+      "warp",
+      "teleport"
+    ],
+    "mech": [
+      "robot",
+      "droid",
+      "cyborg",
+      "android",
+      "actuator",
+      "whir"
+    ],
+    "actuator": [
+      "robot",
+      "droid",
+      "mech",
+      "cyborg",
+      "android",
+      "whir"
+    ],
+    "powerup": [
+      "powerdown",
+      "charge",
+      "boot",
+      "shutdown",
+      "energize",
+      "overload"
+    ],
+    "powerdown": [
+      "powerup",
+      "charge",
+      "boot",
+      "shutdown",
+      "energize",
+      "overload"
+    ],
+    "shutdown": [
+      "powerup",
+      "powerdown",
+      "charge",
+      "boot",
+      "energize",
+      "overload"
+    ],
+    "energize": [
+      "powerup",
+      "powerdown",
+      "charge",
+      "boot",
+      "shutdown",
+      "overload"
+    ],
+    "deny": [
+      "error",
+      "warning",
+      "reject",
+      "confirm",
+      "accept",
+      "select",
+      "hover",
+      "scroll"
+    ],
+    "confirm": [
+      "error",
+      "warning",
+      "deny",
+      "reject",
+      "accept",
+      "select",
+      "hover",
+      "scroll"
+    ],
+    "accept": [
+      "error",
+      "warning",
+      "deny",
+      "reject",
+      "confirm",
+      "select",
+      "hover",
+      "scroll"
+    ],
+    "modem": [
+      "glitch",
+      "static",
+      "distortion",
+      "noise",
+      "interference",
+      "telemetry",
+      "data"
+    ],
+    "downtown": [
+      "city",
+      "urban",
+      "traffic",
+      "street",
+      "alley",
+      "highway"
+    ],
+    "highway": [
+      "city",
+      "urban",
+      "traffic",
+      "street",
+      "downtown",
+      "alley"
+    ],
+    "nature": [
+      "forest",
+      "woods",
+      "jungle",
+      "outdoor",
+      "meadow",
+      "wilderness"
+    ],
+    "wilderness": [
+      "forest",
+      "woods",
+      "jungle",
+      "nature",
+      "outdoor",
+      "meadow"
+    ],
+    "resonator": [
+      "bell",
+      "chime",
+      "gong",
+      "toll",
+      "ring",
+      "ding"
     ]
   },
   "nuances": {
@@ -48278,8 +50917,12 @@
       "hadean aeon"
     ],
     "エンジン": [
-      "enginge",
-      "engine"
+      "engine",
+      "motor",
+      "rev",
+      "idle",
+      "machine",
+      "enginge"
     ],
     "治安判事": [
       "judge",
@@ -49261,9 +51904,13 @@
       "whole wheat bread"
     ],
     "電気": [
+      "electricity",
+      "electric",
+      "spark",
+      "zap",
+      "buzz",
       "light",
-      "electrical energy",
-      "electricity"
+      "electrical energy"
     ],
     "端的": [
       "clear",
@@ -119122,16 +121769,17 @@
       "genesis"
     ],
     "爆発": [
+      "explosion",
+      "blast",
+      "detonation",
+      "boom",
+      "burst",
       "blow up",
       "break open",
-      "explosion",
       "burst forth",
-      "burst",
       "break loose",
-      "blast",
       "break",
       "blow one's stack",
-      "detonation",
       "explode",
       "have a fit",
       "volcanic eruption",
@@ -147681,6 +150329,11 @@
       "clasp"
     ],
     "銃声": [
+      "gunshot",
+      "gunfire",
+      "shot",
+      "rifle",
+      "pistol",
       "report"
     ],
     "厄害": [
@@ -196954,7 +199607,9 @@
     "足音": [
       "footstep",
       "step",
-      "footfall"
+      "footfall",
+      "walk",
+      "run"
     ],
     "オレンジ": [
       "sweet orange tree",
@@ -235577,6 +238232,10 @@
     ],
     "衝撃": [
       "impact",
+      "hit",
+      "strike",
+      "thud",
+      "slam",
       "blow",
       "impulse",
       "shock",
@@ -246399,21 +249058,22 @@
       "choice"
     ],
     "衝突": [
+      "crash",
+      "collision",
       "impact",
+      "smash",
+      "slam",
       "hit",
       "run into",
       "bump into",
       "fight",
-      "crash",
       "battle",
       "friction",
       "knock against",
       "knock",
-      "smash",
       "jar against",
       "butt against",
-      "bump",
-      "collision"
+      "bump"
     ],
     "息継ぎ": [
       "breathing space",
@@ -346404,12 +349064,15 @@
       "peanut"
     ],
     "魔法": [
+      "magic",
+      "spell",
+      "mystic",
+      "arcane",
+      "enchant",
       "black magic",
       "magic spell",
-      "magic",
       "magical spell",
       "black art",
-      "spell",
       "witchcraft",
       "sorcery",
       "charm",
@@ -347174,11 +349837,14 @@
       "threshold"
     ],
     "機械": [
-      "political machine",
       "machine",
+      "machinery",
+      "gear",
+      "mechanical",
+      "servo",
+      "political machine",
       "mechanism",
       "setup",
-      "machinery",
       "instrument",
       "appliance",
       "apparatus"
@@ -379190,8 +381856,12 @@
       "thin out"
     ],
     "ドア": [
-      "doors",
       "door",
+      "gate",
+      "hatch",
+      "slam",
+      "creak",
+      "doors",
       "room access",
       "doorway",
       "threshold"
@@ -413290,6 +415960,75 @@
     "レソト": [
       "lesotho",
       "ls"
+    ],
+    "扉": [
+      "door",
+      "gate",
+      "hatch",
+      "portal",
+      "slam"
+    ],
+    "風": [
+      "wind",
+      "breeze",
+      "gust",
+      "gale",
+      "whoosh"
+    ],
+    "雨": [
+      "rain",
+      "downpour",
+      "drizzle",
+      "shower",
+      "storm"
+    ],
+    "雷": [
+      "thunder",
+      "thunderclap",
+      "lightning",
+      "rumble"
+    ],
+    "水": [
+      "water",
+      "splash",
+      "drip",
+      "flow",
+      "stream"
+    ],
+    "炎": [
+      "fire",
+      "flame",
+      "blaze",
+      "inferno",
+      "crackle"
+    ],
+    "火": [
+      "fire",
+      "flame",
+      "blaze",
+      "burn",
+      "ignite"
+    ],
+    "剣": [
+      "sword",
+      "blade",
+      "slash",
+      "slice",
+      "clang"
+    ],
+    "車": [
+      "car",
+      "vehicle",
+      "auto",
+      "engine",
+      "motor"
+    ],
+    "環境音": [
+      "ambience",
+      "atmosphere",
+      "roomtone",
+      "background",
+      "environment"
     ]
   }
 }
