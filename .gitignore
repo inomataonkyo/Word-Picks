@@ -1,0 +1,7 @@
+build/
+dist/
+__pycache__/
+*.pyc
+*.pkl
+_backup*/
+icon_1024.png
