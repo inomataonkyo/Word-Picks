@@ -531,6 +531,7 @@ class SoundPickApp(QMainWindow):
         self._setup_timers_and_hooks()
         self._refresh_db_combo()
         _udi = self._ensure_unified_dict()
+        QTimer.singleShot(1500, self._prompt_initial_ssd_import)
         QTimer.singleShot(3000, lambda: self._check_github_updates(silent=True))
         if hasattr(self, 'en_to_ja') and isinstance(self.en_to_ja, dict):
             self.en_to_ja.update(_udi.en_to_ja)
@@ -783,6 +784,11 @@ class SoundPickApp(QMainWindow):
         self._get_active_db_path()
 
     def _load_all_data(self):
+        try:
+            import sync_manager as _sm
+            _sm.sync_all_connected_ssds(STORAGE_DIR)
+        except Exception:
+            pass
         """インデックス・マスター辞書・共有辞書・個人辞書をメモリに読み込む"""
         active_db = self._get_active_db_path()
         self.index_data = self._load_db_fast(active_db)
@@ -2740,6 +2746,11 @@ class SoundPickApp(QMainWindow):
             self.resize(410, 460)
 
     def closeEvent(self, event):
+        try:
+            import sync_manager as _sm
+            _sm.sync_all_connected_ssds(STORAGE_DIR)
+        except Exception:
+            pass
         self.settings.setValue("geometry", self.saveGeometry())
         super().closeEvent(event)
 
@@ -3222,6 +3233,52 @@ class SoundPickApp(QMainWindow):
         self._update_suggestions(self.search_input.text())
         self._flash_status(msg)
 
+    def _prompt_initial_ssd_import(self):
+        try:
+            import sync_manager as _sm
+            if _sm.has_uninitialized_portable_db(STORAGE_DIR):
+                msg = "外付けSSD上のデータベースがまだ空です。\nMac本体のデータベースと学習辞書・お気に入りを外付けSSDへ引き継ぎますか？"
+                if QMessageBox.question(self, "外付けSSD 初期データ引き継ぎ", msg) == QMessageBox.Yes:
+                    _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR)
+                    self._load_all_data()
+                    self._refresh_db_combo()
+                    self._ensure_unified_dict(force=True)
+                    self._flash_status("Mac本体のデータベース一式を外付けSSDへ引き継ぎました！")
+        except Exception:
+            pass
+
+    def _export_to_external_ssd_ui(self):
+        import sync_manager as _sm
+        target = QFileDialog.getExistingDirectory(self, "引き継ぎ先の外付けSSDフォルダを選択", "/Volumes")
+        if not target:
+            return
+        try:
+            app_b = Path(sys.executable).resolve().parents[2] if getattr(sys, "frozen", False) else (Path(__file__).resolve().parent / "dist/Word Picks.app")
+            summary = _sm.export_to_external_ssd(Path(target), STORAGE_DIR, app_b if app_b.exists() else None)
+            self._flash_status("外付けSSDへのデータ引き継ぎが完了しました！")
+            QMessageBox.information(self, "外付けSSD 引き継ぎ完了", f"外付けSSDへの引き継ぎと同期ペアリングが完了しました。\n\n{summary}")
+        except Exception as e:
+            QMessageBox.warning(self, "引き継ぎエラー", f"外付けSSDへの引き継ぎ中にエラーが発生しました:\n{e}")
+
+    def _sync_external_ssds_now(self):
+        import sync_manager as _sm
+        try:
+            logs = _sm.sync_all_connected_ssds(STORAGE_DIR)
+            self._load_all_data()
+            self._refresh_db_combo()
+            self._ensure_unified_dict(force=True)
+            self.__dict__.setdefault("_cache__find_candidates", {}).clear()
+            self._update_suggestions(self.search_input.text())
+            if logs:
+                detail = "\n".join(logs)
+                self._flash_status("外付けSSDとの双方向同期が完了しました！")
+                QMessageBox.information(self, "双方向同期完了", f"最新データの積み上げ同期が完了しました。\n\n{detail}")
+            else:
+                self._flash_status("同期対象の外付けSSDが見つかりませんでした")
+                QMessageBox.information(self, "双方向同期", "現在接続されている同期対象の外付けSSDが見つかりませんでした。\n先に「外付けSSDへデータ一式を引き継ぎ（コピー）...」を実行してください。")
+        except Exception as e:
+            QMessageBox.warning(self, "同期エラー", f"同期中にエラーが発生しました:\n{e}")
+
     def _show_settings_menu(self):
         menu = QMenu(self)
         title_act = QWidgetAction(menu)
@@ -3232,6 +3289,11 @@ class SoundPickApp(QMainWindow):
         menu.addAction(title_act)
         a_tsv = menu.addAction("Soundminerの書き出しテキストを元に辞書を生成...")
         a_dir = menu.addAction("効果音フォルダを元に辞書を生成...")
+        menu.addSeparator()
+        a_ssd_exp = menu.addAction("外付けSSDへデータ一式を引き継ぎ（コピー）...")
+        a_ssd_exp.triggered.connect(self._export_to_external_ssd_ui)
+        a_ssd_sync = menu.addAction("今すぐ外付けSSDと双方向同期を実行")
+        a_ssd_sync.triggered.connect(self._sync_external_ssds_now)
         menu.addSeparator()
         a_gh_dict = menu.addAction("公式マスター辞書をオンラインで最新に更新...")
         a_gh_dict.triggered.connect(self._update_dict_from_github)
