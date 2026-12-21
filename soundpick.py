@@ -3285,34 +3285,60 @@ class SoundPickApp(QMainWindow):
     def _prompt_initial_ssd_import(self):
         try:
             import sync_manager as _sm
-            if _sm.has_uninitialized_portable_db(STORAGE_DIR):
-                msg = "外付けドライブ上のデータベースがまだ空です。\nMac本体のデータベースと学習辞書・お気に入りを外付けドライブへ引き継ぎますか？"
-                if QMessageBox.question(self, "外付けドライブ 初期データ引き継ぎ", msg) == QMessageBox.Yes:
-                    _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR)
-                    self._load_all_data()
-                    self._refresh_db_combo()
-                    self._ensure_unified_dict(force=True)
-                    self._flash_status("Mac本体のデータベース一式を外付けドライブへ引き継ぎました！")
+            from PySide6.QtWidgets import QCheckBox
+            if self.user_dict.get("skip_portable_setup_guide"):
                 return
-            # Mac本体にも外付けドライブにもDBがまだ登録されていない（初回起動）場合
-            if len(getattr(self, "sfx_items", [])) == 0 and not self.user_dict.get("skip_portable_setup_guide"):
-                from PySide6.QtWidgets import QCheckBox
-                box = QMessageBox(self)
-                box.setWindowTitle("外付けドライブ 初回セットアップ")
-                box.setIcon(QMessageBox.Information)
+            has_host_db = _sm.has_uninitialized_portable_db(STORAGE_DIR)
+            is_local_empty = len(getattr(self, "sfx_items", [])) == 0
+            if not has_host_db and not is_local_empty:
+                return
+
+            box = QMessageBox(self)
+            box.setWindowTitle("外付けドライブ 初回セットアップ")
+            box.setIcon(QMessageBox.Information)
+            cb = QCheckBox("次回からこの案内を自動で表示しない")
+            box.setCheckBox(cb)
+
+            if has_host_db:
+                box.setText("外付けドライブ上の Word Picks を認識しました。\nMac本体のデータベースと同期しますか？")
+                box.setInformativeText(
+                    "・「Mac本体と同期する」：本体と学習辞書・DBを共有し、今後も自動で双方向同期します。\n"
+                    "・「データベースをインポート...」：Mac本体とは自動同期せず、このドライブ専用の独立ライブラリ（別プロジェクト）として扱います。"
+                )
+                btn_sync = box.addButton("Mac本体と同期する", QMessageBox.AcceptRole)
+                btn_import = box.addButton("データベースをインポート...", QMessageBox.ActionRole)
+                btn_later = box.addButton("あとで設定する", QMessageBox.RejectRole)
+                box.setDefaultButton(btn_sync)
+            else:
                 box.setText("外付けドライブ上の Word Picks を認識しました。\n効果音データベースがまだ登録されていません。")
                 box.setInformativeText("効果音リスト（TSV / CSV / フォルダ）をインポートすると、別のMacに繋ぎ替えてもすぐに検索できるようになります。")
-                cb = QCheckBox("次回からこの案内を自動で表示しない")
-                box.setCheckBox(cb)
+                btn_sync = None
                 btn_import = box.addButton("今すぐデータベースをインポート...", QMessageBox.AcceptRole)
                 btn_later = box.addButton("あとで設定する", QMessageBox.RejectRole)
                 box.setDefaultButton(btn_import)
-                box.exec()
-                if cb.isChecked():
-                    self.user_dict["skip_portable_setup_guide"] = True
-                    self._save_user_dict()
-                if box.clickedButton() == btn_import:
-                    self._show_settings_menu()
+
+            box.exec()
+            if cb.isChecked():
+                self.user_dict["skip_portable_setup_guide"] = True
+                self._save_user_dict()
+
+            clicked = box.clickedButton()
+            if btn_sync is not None and clicked == btn_sync:
+                _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR)
+                self._load_all_data()
+                self._refresh_db_combo()
+                self._ensure_unified_dict(force=True)
+                self._flash_status("Mac本体のデータベース一式を外付けドライブへ同期しました！")
+            elif clicked == btn_import:
+                if has_host_db:
+                    QMessageBox.information(
+                        self,
+                        "独立ライブラリとしてセットアップ",
+                        "この外付けドライブは Mac本体とは自動同期せず、独立した別プロジェクト用ライブラリとして扱われます。\n\n"
+                        "続けて設定メニューから効果音データベースをインポートしてください。\n"
+                        "（※後から歯車メニューの「今すぐ外付けSSDと双方向同期を実行」で手動統合することも可能です）"
+                    )
+                self._show_settings_menu()
         except Exception:
             pass
 
