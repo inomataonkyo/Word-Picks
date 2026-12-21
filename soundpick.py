@@ -3738,7 +3738,7 @@ class _SimpleBridge(QObject):
         self._flash_status(msg)
 
     def _check_portable_first_launch_guide(self):
-        if not IS_PORTABLE_MODE:
+        if not str(STORAGE_DIR).startswith("/Volumes/"):
             return
         if self.user_dict.get("skip_portable_setup_guide"):
             return
@@ -3788,7 +3788,7 @@ if __name__ == "__main__":
                     subprocess.run(["touch", str(_app_b)], capture_output=True)
                     subprocess.run(["/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", str(_app_b)], capture_output=True)
     app = QApplication(sys.argv)
-    if IS_PORTABLE_MODE and getattr(sys, "frozen", False):
+    if str(STORAGE_DIR).startswith("/Volumes/") and getattr(sys, "frozen", False):
         _p_icon = Path(sys.executable).resolve().parent.parent / "Resources/WordPicks_Portable.icns"
         if _p_icon.exists():
             app.setWindowIcon(QIcon(str(_p_icon)))
