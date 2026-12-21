@@ -782,6 +782,15 @@ class SoundPickApp(QMainWindow):
 
     def _ensure_files(self):
         STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+        if not BASE_DICT_FILE.exists():
+            if _DEV_DICT_CANDIDATE.exists():
+                shutil.copy2(_DEV_DICT_CANDIDATE, BASE_DICT_FILE)
+            else:
+                BASE_DICT_FILE.write_text(json.dumps(DEFAULT_BASE_DICT, ensure_ascii=False, indent=2), encoding="utf-8")
+        if not SHARED_DICT_FILE.exists():
+            SHARED_DICT_FILE.write_text(json.dumps({"ja_to_en": {}, "favorites": []}, ensure_ascii=False, indent=2), encoding="utf-8")
+        if not USER_DICT_FILE.exists():
+            USER_DICT_FILE.write_text(json.dumps({"ja_to_en": {}, "adopt_scores": {}, "favorites": [], "recent_history": []}, ensure_ascii=False, indent=2), encoding="utf-8")
         self._get_active_db_path()
 
     def _load_all_data(self):
@@ -3728,6 +3737,10 @@ class _SimpleBridge(QObject):
         self._flash_status(msg)
 
 if __name__ == "__main__":
+    if getattr(sys, "frozen", False) and sys.platform == "darwin" and str(Path(sys.executable).resolve()).startswith("/Volumes/"):
+        _app_b = next((p for p in Path(sys.executable).resolve().parents if p.suffix == ".app"), None)
+        if _app_b:
+            subprocess.run(["dot_clean", "-m", str(_app_b)], capture_output=True)
     app = QApplication(sys.argv)
     win = SoundPickApp()
     win.show()

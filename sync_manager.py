@@ -108,9 +108,10 @@ def _backup_before_sync(storage_dir: Path) -> None:
 
 
 def _db_file_candidates(db_dir: Path, db_id: str) -> List[Path]:
+    cands = [db_dir / f"{db_id}.json", db_dir / f"{db_id}.pkl"]
     if db_id == "default":
-        return [p for p in (db_dir / "sfx_index.json", db_dir / "sfx_index.pkl") if p.exists()]
-    return [p for p in (db_dir / f"{db_id}.json", db_dir / f"{db_id}.pkl") if p.exists()]
+        cands.extend([db_dir / "sfx_index.json", db_dir / "sfx_index.pkl"])
+    return [p for p in cands if p.exists()]
 
 
 def sync_pair_dirs(dir_a: Path, dir_b: Path) -> Tuple[bool, str]:
@@ -249,6 +250,11 @@ def export_to_external_ssd(target_volume: Path, current_storage_dir: Path, app_b
         if dst_app.resolve() != app_bundle.resolve():
             if dst_app.exists(): shutil.rmtree(dst_app)
             shutil.copytree(app_bundle, dst_app, symlinks=True)
+            import subprocess, sys
+            if sys.platform == "darwin":
+                subprocess.run(["dot_clean", "-m", str(dst_app)], capture_output=True)
+                subprocess.run(["xattr", "-cr", str(dst_app)], capture_output=True)
+                subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(dst_app)], capture_output=True)
             copied_app = True
     dst_data = target_volume / "launcher_data"
     dst_data.mkdir(parents=True, exist_ok=True)
