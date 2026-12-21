@@ -3284,14 +3284,30 @@ class SoundPickApp(QMainWindow):
 
     def _prompt_initial_ssd_import(self):
         try:
+            if not (str(STORAGE_DIR).startswith("/Volumes/")):
+                return
             import sync_manager as _sm
             from PySide6.QtWidgets import QCheckBox
             if self.user_dict.get("skip_portable_setup_guide"):
                 return
-            has_host_db = _sm.has_uninitialized_portable_db(STORAGE_DIR)
             is_local_empty = len(getattr(self, "sfx_items", [])) == 0
-            if not has_host_db and not is_local_empty:
+            if not is_local_empty:
                 return
+
+            # Mac本体（HOST_STORAGE_DIR）に1件以上のデータを持つDBがあるか直接確認
+            has_host_db = False
+            host_db_dir = _sm.HOST_STORAGE_DIR / "databases"
+            if host_db_dir.exists():
+                for jf in host_db_dir.glob("*.json"):
+                    if jf.name == "_catalog.json":
+                        continue
+                    try:
+                        jd = json.loads(jf.read_text(encoding="utf-8"))
+                        if len(jd.get("items", [])) > 0:
+                            has_host_db = True
+                            break
+                    except Exception:
+                        pass
 
             box = QMessageBox(self)
             box.setWindowTitle("外付けドライブ 初回セットアップ")
