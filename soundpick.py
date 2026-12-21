@@ -590,7 +590,8 @@ class SoundPickApp(QMainWindow):
 
     def _setup_timers_and_hooks(self):
         """イベントフィルタ・SSDゴシップ同期タイマー・macOS IME Tab監視を初期化する"""
-        self.installEventFilter(self)
+        if QApplication.instance() is not None:
+            QApplication.instance().installEventFilter(self)
         self.search_input.installEventFilter(self)
         QTimer.singleShot(500, self._run_gossip_sync)
         self.sync_timer = QTimer(self)
@@ -825,6 +826,14 @@ class SoundPickApp(QMainWindow):
         self.en_synonyms = defaultdict(list)
         self.word_nuances = dict(self.base_dict.get("nuances", {}))
 
+        for _ja_k, _en_list in self.ja_to_en.items():
+            if isinstance(_en_list, list) and 2 <= len(_en_list) <= 6:
+                _clean = [str(x).strip().lower() for x in _en_list if str(x).strip().isascii() and len(str(x).strip()) >= 3]
+                for _a in _clean:
+                    _cur = self.en_synonyms[_a]
+                    for _b in _clean:
+                        if _a != _b and _b not in _cur and len(_cur) < 12:
+                            _cur.append(_b)
         for k, syns in self.base_dict.get("en_synonyms", {}).items():
             kl = k.lower().strip()
             for s in syns:
@@ -1306,6 +1315,10 @@ class SoundPickApp(QMainWindow):
                 if has_hint and (key == Qt.Key_Tab or self.search_input.cursorPosition() >= len(self.search_input.text())):
                     if self._accept_prediction_or_spell():
                         return True
+            if self.focused_chip_idx != -1 and len(self.chip_buttons) > 0 and obj is not self:
+                if key in (Qt.Key_Down, Qt.Key_Up, Qt.Key_Right, Qt.Key_Left, Qt.Key_Return, Qt.Key_Enter, Qt.Key_Escape):
+                    self.keyPressEvent(event)
+                    return True
             if obj == self.search_input and key == Qt.Key_Down and len(self.chip_buttons) > 0:
                 pos, length = self.search_input.cursorPosition(), len(self.search_input.text())
                 if pos < length:
@@ -1326,27 +1339,35 @@ class SoundPickApp(QMainWindow):
             self.focused_chip_idx = -1
             self._highlight_chips()
 
+    def _chip_global_center(self, btn):
+        container = self.suggest_scroll.widget() if hasattr(self, "suggest_scroll") else None
+        if container is not None and btn.parentWidget() is not None:
+            pt = btn.mapTo(container, btn.rect().center())
+            return pt.x(), pt.y()
+        r = btn.geometry()
+        return r.center().x(), r.center().y()
+
     def _move_chip_focus_vertical(self, direction: int):
         n = len(self.chip_buttons)
         if n == 0:
             return
-        cur_rect = self.chip_buttons[self.focused_chip_idx].geometry()
-        cur_cx, cur_cy = cur_rect.center().x(), cur_rect.center().y()
+        if self.focused_chip_idx < 0 or self.focused_chip_idx >= n:
+            self.focused_chip_idx = 0
+            return
+        cur_cx, cur_cy = self._chip_global_center(self.chip_buttons[self.focused_chip_idx])
         candidates = []
         for i, b in enumerate(self.chip_buttons):
             if i == self.focused_chip_idx:
                 continue
-            r = b.geometry()
-            dy = r.center().y() - cur_cy
+            bx, by = self._chip_global_center(b)
+            dy = by - cur_cy
             if (direction > 0 and dy > 10) or (direction < 0 and dy < -10):
-                candidates.append((abs(dy), abs(r.center().x() - cur_cx), i))
+                candidates.append((abs(dy), abs(bx - cur_cx), i))
         if not candidates:
             if direction < 0:
                 self.focused_chip_idx = -1
                 self.search_input.setFocus()
                 self.search_input.setCursorPosition(len(self.search_input.text()))
-            else:
-                self.focused_chip_idx = 0
             return
         min_dy = min(c[0] for c in candidates)
         same_row = sorted([c for c in candidates if abs(c[0] - min_dy) <= 12], key=lambda x: x[1])
@@ -1393,14 +1414,22 @@ class SoundPickApp(QMainWindow):
             return
         super().keyPressEvent(event)
 
+    def focusNextPrevChild(self, next_child: bool) -> bool:
+        return False
+
     def _highlight_chips(self):
         for i, btn in enumerate(self.chip_buttons):
+            base_name = btn.property("_base_obj_name")
+            if not base_name:
+                cur_name = btn.objectName()
+                base_name = cur_name if cur_name and cur_name != "TagChipSelected" else "TagChip"
+                btn.setProperty("_base_obj_name", base_name)
             is_sel = (i == self.focused_chip_idx)
-            btn.setObjectName("TagChipSelected" if is_sel else "TagChip")
+            btn.setObjectName("TagChipSelected" if is_sel else base_name)
             btn.style().unpolish(btn)
             btn.style().polish(btn)
             if is_sel:
-                self.suggest_scroll.ensureWidgetVisible(btn)
+                self.suggest_scroll.ensureWidgetVisible(btn, 0, 12)
 
     # ------------------------------------------
     # 左引き出しパネル（お気に入り・検索頻度・履歴TOP40）
@@ -2214,6 +2243,18 @@ class SoundPickApp(QMainWindow):
             while i < len(vs) and added < 40 and vs[i].startswith(ql):
                 push(2, vs[i]); added += 1; i += 1
         for w in res["synonyms_en"]: push(3, w)
+        _t1_en = [w_t.lower() for t_lvl, w_t in tiered if t_lvl == 1 and w_t.isascii()]
+        for _ew in _t1_en:
+            for _syn in self.en_synonyms.get(_ew, [])[:10]:
+                push(3, _syn)
+        if len([1 for t_lvl, _ in tiered if t_lvl >= 1]) < 4 and hasattr(self, "_get_cooccurrence_items"):
+            for _ew in _t1_en[:2]:
+                for _co_w, _ in self._get_cooccurrence_items(_ew)[:8]:
+                    push(3, _co_w)
+        for t_lvl, w_t in list(tiered):
+            if t_lvl == 1 and w_t.isascii():
+                for syn in self.en_synonyms.get(w_t.lower(), [])[:8]:
+                    push(3, syn)
         scored, sk = [], set()
         user_j2e = (getattr(self, "user_dict", None) or {}).get("ja_to_en", {})
         manual_lows = {str(k).lower() for k in user_j2e.keys()}
