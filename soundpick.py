@@ -536,6 +536,7 @@ class SoundPickApp(QMainWindow):
         if hasattr(self, 'en_to_ja') and isinstance(self.en_to_ja, dict):
             self.en_to_ja.update(_udi.en_to_ja)
 
+
     def _init_state_from_settings(self):
         """QSettingsから各種ユーザー設定値を読み込み、初期ランタイム状態を構築する"""
         self.is_pinned = self.settings.value("is_pinned", True, type=bool)
@@ -3736,12 +3737,61 @@ class _SimpleBridge(QObject):
         self._update_suggestions(self.search_input.text())
         self._flash_status(msg)
 
+    def _check_portable_first_launch_guide(self):
+        if not IS_PORTABLE_MODE:
+            return
+        if self.user_dict.get("skip_portable_setup_guide"):
+            return
+        if len(self.sfx_items) > 0:
+            return
+        from PySide6.QtWidgets import QCheckBox
+        has_host_db = (sync_manager.HOST_STORAGE_DIR / "databases" / "_catalog.json").exists()
+        box = QMessageBox(self)
+        box.setWindowTitle("外付けドライブモード（初回セットアップ）")
+        box.setIcon(QMessageBox.Information)
+        box.setText("外付けドライブ上の Word Picks を認識しました。\n効果音データベースがまだ登録されていません。")
+        box.setInformativeText("効果音リスト（TSV / CSV / フォルダ）をインポートすると、別のMacに繋ぎ替えてもすぐに検索できるようになります。")
+        cb = QCheckBox("次回からこの案内を自動で表示しない")
+        box.setCheckBox(cb)
+        btn_import = box.addButton("今すぐデータベースをインポート...", QMessageBox.AcceptRole)
+        btn_sync = box.addButton("Mac本体と同期する", QMessageBox.ActionRole) if has_host_db else None
+        btn_later = box.addButton("あとで設定する", QMessageBox.RejectRole)
+        box.setDefaultButton(btn_import)
+        box.exec()
+        if cb.isChecked():
+            self.user_dict["skip_portable_setup_guide"] = True
+            self._save_user_dict()
+        clicked = box.clickedButton()
+        if clicked == btn_import:
+            self._show_settings_menu()
+        elif btn_sync is not None and clicked == btn_sync:
+            self._sync_external_ssds_now()
+
+
 if __name__ == "__main__":
     if getattr(sys, "frozen", False) and sys.platform == "darwin" and str(Path(sys.executable).resolve()).startswith("/Volumes/"):
         _app_b = next((p for p in Path(sys.executable).resolve().parents if p.suffix == ".app"), None)
         if _app_b:
             subprocess.run(["dot_clean", "-m", str(_app_b)], capture_output=True)
+            _pl_p = _app_b / "Contents/Info.plist"
+            _port_icns = _app_b / "Contents/Resources/WordPicks_Portable.icns"
+            if _pl_p.exists() and _port_icns.exists():
+                import plistlib
+                with open(_pl_p, "rb") as _f:
+                    _pl = plistlib.load(_f)
+                if _pl.get("CFBundleIconFile") != "WordPicks_Portable.icns":
+                    _pl["CFBundleIconFile"] = "WordPicks_Portable.icns"
+                    with open(_pl_p, "wb") as _f:
+                        plistlib.dump(_pl, _f)
+                    subprocess.run(["xattr", "-cr", str(_app_b)], capture_output=True)
+                    subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(_app_b)], capture_output=True)
+                    subprocess.run(["touch", str(_app_b)], capture_output=True)
+                    subprocess.run(["/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", str(_app_b)], capture_output=True)
     app = QApplication(sys.argv)
+    if IS_PORTABLE_MODE and getattr(sys, "frozen", False):
+        _p_icon = Path(sys.executable).resolve().parent.parent / "Resources/WordPicks_Portable.icns"
+        if _p_icon.exists():
+            app.setWindowIcon(QIcon(str(_p_icon)))
     win = SoundPickApp()
     win.show()
     sys.exit(app.exec())

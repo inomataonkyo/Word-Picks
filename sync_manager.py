@@ -252,6 +252,17 @@ def export_to_external_ssd(target_volume: Path, current_storage_dir: Path, app_b
             shutil.copytree(app_bundle, dst_app, symlinks=True)
             import subprocess, sys
             if sys.platform == "darwin":
+                import plistlib
+                _pl_p = dst_app / "Contents/Info.plist"
+                if _pl_p.exists():
+                    with open(_pl_p, "rb") as _f:
+                        _pl = plistlib.load(_f)
+                    _port_icns = dst_app / "Contents/Resources/WordPicks_Portable.icns"
+                    _target_icon = "WordPicks_Portable.icns" if _port_icns.exists() else "WordPicks.icns"
+                    if _pl.get("CFBundleIconFile") != _target_icon:
+                        _pl["CFBundleIconFile"] = _target_icon
+                        with open(_pl_p, "wb") as _f:
+                            plistlib.dump(_pl, _f)
                 subprocess.run(["dot_clean", "-m", str(dst_app)], capture_output=True)
                 subprocess.run(["xattr", "-cr", str(dst_app)], capture_output=True)
                 subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(dst_app)], capture_output=True)
