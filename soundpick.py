@@ -3288,15 +3288,36 @@ class SoundPickApp(QMainWindow):
         try:
             import sync_manager as _sm
             if _sm.has_uninitialized_portable_db(STORAGE_DIR):
-                msg = "外付けSSD上のデータベースがまだ空です。\nMac本体のデータベースと学習辞書・お気に入りを外付けSSDへ引き継ぎますか？"
-                if QMessageBox.question(self, "外付けSSD 初期データ引き継ぎ", msg) == QMessageBox.Yes:
+                msg = "外付けドライブ上のデータベースがまだ空です。\nMac本体のデータベースと学習辞書・お気に入りを外付けドライブへ引き継ぎますか？"
+                if QMessageBox.question(self, "外付けドライブ 初期データ引き継ぎ", msg) == QMessageBox.Yes:
                     _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR)
                     self._load_all_data()
                     self._refresh_db_combo()
                     self._ensure_unified_dict(force=True)
-                    self._flash_status("Mac本体のデータベース一式を外付けSSDへ引き継ぎました！")
+                    self._flash_status("Mac本体のデータベース一式を外付けドライブへ引き継ぎました！")
+                return
+            # Mac本体にも外付けドライブにもDBがまだ登録されていない（初回起動）場合
+            if len(getattr(self, "sfx_items", [])) == 0 and not self.user_dict.get("skip_portable_setup_guide"):
+                from PySide6.QtWidgets import QCheckBox
+                box = QMessageBox(self)
+                box.setWindowTitle("外付けドライブ 初回セットアップ")
+                box.setIcon(QMessageBox.Information)
+                box.setText("外付けドライブ上の Word Picks を認識しました。\n効果音データベースがまだ登録されていません。")
+                box.setInformativeText("効果音リスト（TSV / CSV / フォルダ）をインポートすると、別のMacに繋ぎ替えてもすぐに検索できるようになります。")
+                cb = QCheckBox("次回からこの案内を自動で表示しない")
+                box.setCheckBox(cb)
+                btn_import = box.addButton("今すぐデータベースをインポート...", QMessageBox.AcceptRole)
+                btn_later = box.addButton("あとで設定する", QMessageBox.RejectRole)
+                box.setDefaultButton(btn_import)
+                box.exec()
+                if cb.isChecked():
+                    self.user_dict["skip_portable_setup_guide"] = True
+                    self._save_user_dict()
+                if box.clickedButton() == btn_import:
+                    self._show_settings_menu()
         except Exception:
             pass
+
 
     def _export_to_external_ssd_ui(self):
         import sync_manager as _sm
@@ -3736,36 +3757,6 @@ class _SimpleBridge(QObject):
         self._refresh_drawer_lists()
         self._update_suggestions(self.search_input.text())
         self._flash_status(msg)
-
-    def _check_portable_first_launch_guide(self):
-        if not str(STORAGE_DIR).startswith("/Volumes/"):
-            return
-        if self.user_dict.get("skip_portable_setup_guide"):
-            return
-        if len(self.sfx_items) > 0:
-            return
-        from PySide6.QtWidgets import QCheckBox
-        has_host_db = (sync_manager.HOST_STORAGE_DIR / "databases" / "_catalog.json").exists()
-        box = QMessageBox(self)
-        box.setWindowTitle("外付けドライブモード（初回セットアップ）")
-        box.setIcon(QMessageBox.Information)
-        box.setText("外付けドライブ上の Word Picks を認識しました。\n効果音データベースがまだ登録されていません。")
-        box.setInformativeText("効果音リスト（TSV / CSV / フォルダ）をインポートすると、別のMacに繋ぎ替えてもすぐに検索できるようになります。")
-        cb = QCheckBox("次回からこの案内を自動で表示しない")
-        box.setCheckBox(cb)
-        btn_import = box.addButton("今すぐデータベースをインポート...", QMessageBox.AcceptRole)
-        btn_sync = box.addButton("Mac本体と同期する", QMessageBox.ActionRole) if has_host_db else None
-        btn_later = box.addButton("あとで設定する", QMessageBox.RejectRole)
-        box.setDefaultButton(btn_import)
-        box.exec()
-        if cb.isChecked():
-            self.user_dict["skip_portable_setup_guide"] = True
-            self._save_user_dict()
-        clicked = box.clickedButton()
-        if clicked == btn_import:
-            self._show_settings_menu()
-        elif btn_sync is not None and clicked == btn_sync:
-            self._sync_external_ssds_now()
 
 
 if __name__ == "__main__":
