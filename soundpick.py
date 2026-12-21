@@ -3340,6 +3340,11 @@ class SoundPickApp(QMainWindow):
                 _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR, force=True)
                 self._load_all_data()
                 self._refresh_db_combo()
+                if self.db_combo.count() > 0:
+                    for _i in range(self.db_combo.count()):
+                        if "(" in self.db_combo.itemText(_i) and "(0)" not in self.db_combo.itemText(_i):
+                            self.db_combo.setCurrentIndex(_i)
+                            break
                 self._ensure_unified_dict(force=True)
                 self._flash_status("Mac本体のデータベース一式を外付けドライブへ同期しました！")
             elif clicked == btn_import:

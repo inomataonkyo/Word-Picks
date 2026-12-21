@@ -149,7 +149,15 @@ def sync_pair_dirs(dir_a: Path, dir_b: Path, force: bool = False) -> Tuple[bool,
             merged_cat[db_id] = dict(mb)
             for f in _db_file_candidates(db_dir_b, db_id): shutil.copy2(f, db_dir_a / f.name)
         elif ma and mb:
-            if float(mb.get("mtime") or 0.0) > float(ma.get("mtime") or 0.0):
+            cnt_a = int(ma.get("count") or 0)
+            cnt_b = int(mb.get("count") or 0)
+            if (cnt_a > 0 and cnt_b == 0):
+                use_b = False
+            elif (cnt_b > 0 and cnt_a == 0):
+                use_b = True
+            else:
+                use_b = float(mb.get("mtime") or 0.0) > float(ma.get("mtime") or 0.0)
+            if use_b:
                 merged_cat[db_id] = dict(mb)
                 for f in _db_file_candidates(db_dir_b, db_id): shutil.copy2(f, db_dir_a / f.name)
             else:
