@@ -3337,16 +3337,17 @@ class SoundPickApp(QMainWindow):
 
             clicked = box.clickedButton()
             if btn_sync is not None and clicked == btn_sync:
-                _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR, force=True)
+                ok, sync_msg = _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR, force=True)
                 self._load_all_data()
-                self._refresh_db_combo()
-                if self.db_combo.count() > 0:
+                if hasattr(self, "db_combo") and self.db_combo.count() > 0:
                     for _i in range(self.db_combo.count()):
-                        if "(" in self.db_combo.itemText(_i) and "(0)" not in self.db_combo.itemText(_i):
+                        _t = self.db_combo.itemText(_i)
+                        if "(0)" not in _t and "メインライブラリ" not in _t:
                             self.db_combo.setCurrentIndex(_i)
                             break
-                self._ensure_unified_dict(force=True)
-                self._flash_status("Mac本体のデータベース一式を外付けドライブへ同期しました！")
+                if hasattr(self, "_refresh_suggestions"):
+                    self._refresh_suggestions()
+                QMessageBox.information(self, "同期完了", f"Mac本体のデータベースと同期しました。\n\n{sync_msg}")
             elif clicked == btn_import:
                 if has_host_db:
                     QMessageBox.information(
