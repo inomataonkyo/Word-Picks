@@ -114,10 +114,10 @@ def _db_file_candidates(db_dir: Path, db_id: str) -> List[Path]:
     return [p for p in cands if p.exists()]
 
 
-def sync_pair_dirs(dir_a: Path, dir_b: Path) -> Tuple[bool, str]:
+def sync_pair_dirs(dir_a: Path, dir_b: Path, force: bool = False) -> Tuple[bool, str]:
     if not dir_a.exists() or not dir_b.exists():
         return False, "対象フォルダが存在しません"
-    if not is_compatible_storage(dir_a, dir_b):
+    if not force and not is_compatible_storage(dir_a, dir_b):
         return False, f"別構成のデータベースのため同期をスキップしました: {dir_b}"
     oid = get_or_create_owner_id(dir_a)
     _write_json(dir_a / "sync_owner.json", {"owner_id": oid, "updated_at": time.time()})

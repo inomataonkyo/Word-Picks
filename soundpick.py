@@ -3318,9 +3318,9 @@ class SoundPickApp(QMainWindow):
                     "・「Mac本体と同期する」：本体と学習辞書・DBを共有し、今後も自動で双方向同期します。\n"
                     "・「データベースをインポート...」：Mac本体とは自動同期せず、このドライブ専用の独立ライブラリ（別プロジェクト）として扱います。"
                 )
-                btn_sync = box.addButton("Mac本体と同期する", QMessageBox.AcceptRole)
+                btn_sync = box.addButton("Mac本体と同期する", QMessageBox.ActionRole)
                 btn_import = box.addButton("データベースをインポート...", QMessageBox.ActionRole)
-                btn_later = box.addButton("あとで設定する", QMessageBox.RejectRole)
+                btn_later = box.addButton("あとで設定する", QMessageBox.ActionRole)
                 box.setDefaultButton(btn_sync)
             else:
                 box.setText("外付けドライブ上の Word Picks を認識しました。\n効果音データベースがまだ登録されていません。")
@@ -3337,7 +3337,7 @@ class SoundPickApp(QMainWindow):
 
             clicked = box.clickedButton()
             if btn_sync is not None and clicked == btn_sync:
-                _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR)
+                _sm.sync_pair_dirs(_sm.HOST_STORAGE_DIR, STORAGE_DIR, force=True)
                 self._load_all_data()
                 self._refresh_db_combo()
                 self._ensure_unified_dict(force=True)
