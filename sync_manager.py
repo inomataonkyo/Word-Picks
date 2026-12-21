@@ -149,20 +149,30 @@ def sync_pair_dirs(dir_a: Path, dir_b: Path, force: bool = False) -> Tuple[bool,
             merged_cat[db_id] = dict(mb)
             for f in _db_file_candidates(db_dir_b, db_id): shutil.copy2(f, db_dir_a / f.name)
         elif ma and mb:
+            sz_a = max((f.stat().st_size for f in _db_file_candidates(db_dir_a, db_id)), default=0)
+            sz_b = max((f.stat().st_size for f in _db_file_candidates(db_dir_b, db_id)), default=0)
             cnt_a = int(ma.get("count") or 0)
             cnt_b = int(mb.get("count") or 0)
-            if (cnt_a > 0 and cnt_b == 0):
+            if sz_a > 10240 and sz_b <= 10240:
                 use_b = False
-            elif (cnt_b > 0 and cnt_a == 0):
+            elif sz_b > 10240 and sz_a <= 10240:
+                use_b = True
+            elif cnt_a > 0 and cnt_b == 0:
+                use_b = False
+            elif cnt_b > 0 and cnt_a == 0:
                 use_b = True
             else:
                 use_b = float(mb.get("mtime") or 0.0) > float(ma.get("mtime") or 0.0)
             if use_b:
                 merged_cat[db_id] = dict(mb)
                 for f in _db_file_candidates(db_dir_b, db_id): shutil.copy2(f, db_dir_a / f.name)
+                if sz_b > 10240 and (db_dir_a / f"{db_id}.pkl").exists() and (db_dir_a / f"{db_id}.pkl").stat().st_size <= 10240:
+                    (db_dir_a / f"{db_id}.pkl").unlink()
             else:
                 merged_cat[db_id] = dict(ma)
                 for f in _db_file_candidates(db_dir_a, db_id): shutil.copy2(f, db_dir_b / f.name)
+                if sz_a > 10240 and (db_dir_b / f"{db_id}.pkl").exists() and (db_dir_b / f"{db_id}.pkl").stat().st_size <= 10240:
+                    (db_dir_b / f"{db_id}.pkl").unlink()
     if merged_cat:
         _write_json(db_dir_a / "_catalog.json", merged_cat)
         _write_json(db_dir_b / "_catalog.json", merged_cat)

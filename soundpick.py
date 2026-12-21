@@ -3342,7 +3342,7 @@ class SoundPickApp(QMainWindow):
                 if hasattr(self, "db_combo") and self.db_combo.count() > 0:
                     for _i in range(self.db_combo.count()):
                         _t = self.db_combo.itemText(_i)
-                        if "(" in _t and _t != "メインライブラリ":
+                        if "(" in _t:
                             self.db_combo.setCurrentIndex(_i)
                             break
                 if hasattr(self, "_refresh_suggestions"):
