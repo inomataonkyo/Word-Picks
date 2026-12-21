@@ -3290,24 +3290,21 @@ class SoundPickApp(QMainWindow):
             from PySide6.QtWidgets import QCheckBox
             if self.user_dict.get("skip_portable_setup_guide"):
                 return
-            is_local_empty = len(getattr(self, "sfx_items", [])) == 0
-            if not is_local_empty:
+
+            def _dir_has_real_db(db_dir: Path) -> bool:
+                if not db_dir.exists():
+                    return False
+                for f in db_dir.iterdir():
+                    if f.name == "_catalog.json":
+                        continue
+                    if f.suffix in (".json", ".pkl") and f.is_file() and f.stat().st_size > 10240:
+                        return True
+                return False
+
+            if _dir_has_real_db(DB_DIR):
                 return
 
-            # Mac本体（HOST_STORAGE_DIR）に1件以上のデータを持つDBがあるか直接確認
-            has_host_db = False
-            host_db_dir = _sm.HOST_STORAGE_DIR / "databases"
-            if host_db_dir.exists():
-                for jf in host_db_dir.glob("*.json"):
-                    if jf.name == "_catalog.json":
-                        continue
-                    try:
-                        jd = json.loads(jf.read_text(encoding="utf-8"))
-                        if len(jd.get("items", [])) > 0:
-                            has_host_db = True
-                            break
-                    except Exception:
-                        pass
+            has_host_db = _dir_has_real_db(_sm.HOST_STORAGE_DIR / "databases")
 
             box = QMessageBox(self)
             box.setWindowTitle("外付けドライブ 初回セットアップ")
