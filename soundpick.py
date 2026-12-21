@@ -3791,6 +3791,7 @@ if __name__ == "__main__":
     if str(STORAGE_DIR).startswith("/Volumes/") and getattr(sys, "frozen", False):
         _p_icon = Path(sys.executable).resolve().parent.parent / "Resources/WordPicks_Portable.icns"
         if _p_icon.exists():
+            from PySide6.QtGui import QIcon
             app.setWindowIcon(QIcon(str(_p_icon)))
     win = SoundPickApp()
     win.show()
