@@ -666,10 +666,8 @@ class SoundPickApp(QMainWindow):
             self.settings.setValue("active_db_id", existing[0].stem)
             return existing[0]
         default_p = DB_DIR / "default.json"
-        create_demo_index(default_p)
         try:
-            d = json.loads(default_p.read_text(encoding="utf-8"))
-            d["_db_meta"] = {"id": "default", "name": "メインライブラリ"}
+            d = {"_db_meta": {"id": "default", "name": "メインライブラリ"}, "items": []}
             default_p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
             self._update_db_catalog_entry(default_p, d)
         except Exception:
