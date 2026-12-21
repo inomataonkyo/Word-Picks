@@ -160,13 +160,61 @@ def sync_pair_dirs(dir_a: Path, dir_b: Path) -> Tuple[bool, str]:
     return True, f"双方向同期完了 (学習:{len(merged_uc['adopt_scores'])}語 / お気に入り:{len(merged_uc['favorites'])}件 / DB:{len(merged_cat)}件)"
 
 
+KNOWN_PATHS_FILE = HOST_STORAGE_DIR / "sync_known_paths.json"
+
+def remember_portable_dir(storage_dir: Path) -> None:
+    try:
+        res = storage_dir.resolve()
+        if str(res).startswith("/Volumes/") and res.is_dir():
+            items = _read_json(KNOWN_PATHS_FILE, [])
+            if not isinstance(items, list):
+                items = []
+            s_res = str(res)
+            if s_res not in items:
+                items.append(s_res)
+                _write_json(KNOWN_PATHS_FILE, items)
+    except Exception:
+        pass
+
 def find_connected_portable_dirs() -> List[Path]:
+    found: List[Path] = []
+    seen = set()
+    def _add(p: Path):
+        try:
+            rp = p.resolve()
+            if rp.is_dir() and str(rp) not in seen:
+                seen.add(str(rp))
+                found.append(rp)
+        except Exception:
+            pass
+
+    # 1. 過去に外付けSSD上で起動・同期した記憶済みパス（何階層深くても即発見）
+    known = _read_json(KNOWN_PATHS_FILE, [])
+    if isinstance(known, list):
+        for raw in known:
+            _add(Path(raw))
+
+    # 2. 現在接続中の /Volumes 配下（直下〜2階層まで高速スキャン）
     vols = Path("/Volumes")
-    if not vols.exists(): return []
-    return [v / "launcher_data" for v in vols.iterdir() if v.is_dir() and not v.name.startswith(".") and (v / "launcher_data").is_dir()]
+    if vols.exists():
+        for v in vols.iterdir():
+            try:
+                if not v.is_dir() or v.name.startswith("."):
+                    continue
+                _add(v / "launcher_data")
+                for sub1 in v.iterdir():
+                    if sub1.is_dir() and not sub1.name.startswith(".") and not sub1.name.endswith(".app"):
+                        _add(sub1 / "launcher_data")
+                        for sub2 in sub1.iterdir():
+                            if sub2.is_dir() and not sub2.name.startswith(".") and not sub2.name.endswith(".app"):
+                                _add(sub2 / "launcher_data")
+            except Exception:
+                continue
+    return found
 
 
 def sync_all_connected_ssds(current_storage_dir: Path) -> List[str]:
+    remember_portable_dir(current_storage_dir)
     logs: List[str] = []
     targets: List[Path] = []
     if HOST_STORAGE_DIR.exists() and HOST_STORAGE_DIR.resolve() != current_storage_dir.resolve():
@@ -191,6 +239,10 @@ def has_uninitialized_portable_db(current_storage_dir: Path) -> bool:
 def export_to_external_ssd(target_volume: Path, current_storage_dir: Path, app_bundle: Optional[Path] = None) -> str:
     if not target_volume.exists() or not target_volume.is_dir():
         raise FileNotFoundError(f"外付けSSDが見つかりません: {target_volume}")
+    # ドライブのルート(/Volumes/SSD名)が直接選ばれた場合は、散らかり防止のため WordPicks フォルダを自動作成して格納
+    if target_volume.parent == Path("/Volumes") and not (target_volume / "launcher_data").exists():
+        target_volume = target_volume / "WordPicks"
+        target_volume.mkdir(parents=True, exist_ok=True)
     copied_app = False
     if app_bundle and app_bundle.exists() and str(app_bundle).endswith(".app"):
         dst_app = target_volume / app_bundle.name
