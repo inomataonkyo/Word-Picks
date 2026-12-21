@@ -3344,8 +3344,6 @@ class SoundPickApp(QMainWindow):
                         _t = self.db_combo.itemText(_i)
                         if "(" in _t and _t != "メインライブラリ":
                             self.db_combo.setCurrentIndex(_i)
-                            if hasattr(self, "_on_db_combo_changed"):
-                                self._on_db_combo_changed(_i)
                             break
                 if hasattr(self, "_refresh_suggestions"):
                     self._refresh_suggestions()
