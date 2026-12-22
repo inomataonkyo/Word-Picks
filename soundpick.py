@@ -2813,6 +2813,11 @@ class SoundPickApp(QMainWindow):
 
     def closeEvent(self, event):
         try:
+            self.hide()
+            QApplication.processEvents()
+        except Exception:
+            pass
+        try:
             import sync_manager as _sm
             _sm.sync_all_connected_ssds(STORAGE_DIR)
         except Exception:

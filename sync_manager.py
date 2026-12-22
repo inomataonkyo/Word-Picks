@@ -93,19 +93,28 @@ def _merge_user_custom(uc_a: dict, uc_b: dict) -> dict:
     return {"ja_to_en": j2e, "adopt_scores": scores, "favorites": favs, "recent_history": hist}
 
 
-def _backup_before_sync(storage_dir: Path) -> None:
-    bkp = storage_dir / "backups"
-    bkp.mkdir(parents=True, exist_ok=True)
-    ts = int(time.time())
-    for rel in ("user_custom.json", "databases/_catalog.json"):
-        p = storage_dir / rel
-        if p.exists():
-            dst = bkp / f"{p.stem}_sync_{ts}{p.suffix}"
-            if not dst.exists():
-                shutil.copy2(p, dst)
-    for prefix in ("user_custom_sync_", "_catalog_sync_"):
-        for old_f in sorted(bkp.glob(f"{prefix}*.json"))[:-10]:
-            old_f.unlink(missing_ok=True)
+def _backup_before_sync(target_dir: Path):
+    try:
+        if not target_dir.exists():
+            return
+        b_root = target_dir / "backups"
+        b_root.mkdir(parents=True, exist_ok=True)
+        ts = time.strftime("%Y%m%d_%H%M%S")
+        dst = b_root / ts
+        dst.mkdir(parents=True, exist_ok=True)
+        for fn in ("user_custom.json", "shared_dict.json", "favorites.json", "history.json", "sync_owner.json"):
+            src = target_dir / fn
+            if src.exists():
+                shutil.copy2(src, dst / fn)
+        cat_src = target_dir / "databases" / "_catalog.json"
+        if cat_src.exists():
+            (dst / "databases").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(cat_src, dst / "databases" / "_catalog.json")
+        existing = sorted([d for d in b_root.iterdir() if d.is_dir()])
+        for old_d in existing[:-5]:
+            shutil.rmtree(old_d, ignore_errors=True)
+    except Exception:
+        pass
 
 
 def _db_file_candidates(db_dir: Path, db_id: str) -> List[Path]:
