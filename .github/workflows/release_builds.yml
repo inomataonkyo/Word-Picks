@@ -1,0 +1,97 @@
+name: Build Cross-Platform Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release Tag (e.g. v1.1.0)'
+        required: true
+        default: 'v1.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller PySide6 pykakasi numpy sounddevice faster-whisper
+      - name: Build Windows EXE
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --windowed --onedir --name "Word Picks" --icon WordPicks.ico `
+            --add-data "base_dict.json;." --collect-data pykakasi --collect-all faster_whisper `
+            --hidden-import qt_compat --hidden-import sfx_engine --hidden-import ui_theme `
+            --hidden-import voice_engine --hidden-import sync_manager soundpick.py
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { "${{ github.event.inputs.tag_name }}" }
+          Compress-Archive -Path "dist\Word Picks" -DestinationPath "dist\Word_Picks_${tag}_Windows.zip" -Force
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || github.event.inputs.tag_name }}
+          files: dist/Word_Picks_*_Windows.zip
+
+  build-macos-intel:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip3 install pyinstaller PySide6 pykakasi numpy sounddevice faster-whisper
+      - name: Build macOS Intel APP
+        run: |
+          pyinstaller --noconfirm --windowed --onedir --name "Word Picks" --icon WordPicks.icns \
+            --osx-bundle-identifier com.ikonlab.wordpicks \
+            --add-data "base_dict.json:." --collect-data pykakasi --collect-all faster_whisper \
+            --hidden-import qt_compat --hidden-import sfx_engine --hidden-import ui_theme \
+            --hidden-import voice_engine --hidden-import sync_manager soundpick.py
+          cp WordPicks_Portable.icns "dist/Word Picks.app/Contents/Resources/"
+          codesign --force --deep --sign - "dist/Word Picks.app"
+          TAG="${GITHUB_REF_TYPE:+${GITHUB_REF_NAME}}"
+          [ "$GITHUB_REF_TYPE" != "tag" ] && TAG="${{ github.event.inputs.tag_name }}"
+          ditto -c -k --sequesterRsrc --keepParent "dist/Word Picks.app" "dist/Word_Picks_${TAG}_macOS_Intel.zip"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || github.event.inputs.tag_name }}
+          files: dist/Word_Picks_*_macOS_Intel.zip
+
+  build-macos-legacy-sierra:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - name: Install Legacy Dependencies (macOS 10.12 Sierra+)
+        run: |
+          python3 -m pip install --upgrade pip
+          pip3 install "pyinstaller<6.0" PySide2 pykakasi numpy
+      - name: Build macOS Legacy APP (Sierra 10.12+)
+        run: |
+          pyinstaller --noconfirm --windowed --onedir --name "Word Picks" --icon WordPicks.icns \
+            --osx-bundle-identifier com.ikonlab.wordpicks \
+            --add-data "base_dict.json:." --collect-data pykakasi \
+            --hidden-import qt_compat --hidden-import sfx_engine --hidden-import ui_theme \
+            --hidden-import voice_engine --hidden-import sync_manager soundpick.py
+          cp WordPicks_Portable.icns "dist/Word Picks.app/Contents/Resources/"
+          codesign --force --deep --sign - "dist/Word Picks.app"
+          TAG="${GITHUB_REF_TYPE:+${GITHUB_REF_NAME}}"
+          [ "$GITHUB_REF_TYPE" != "tag" ] && TAG="${{ github.event.inputs.tag_name }}"
+          ditto -c -k --sequesterRsrc --keepParent "dist/Word Picks.app" "dist/Word_Picks_${TAG}_macOS_Sierra_Legacy.zip"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || github.event.inputs.tag_name }}
+          files: dist/Word_Picks_*_macOS_Sierra_Legacy.zip
