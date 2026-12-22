@@ -41,7 +41,7 @@ jobs:
           files: dist/Word_Picks_*_Windows.zip
 
   build-macos-intel:
-    runs-on: macos-13
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -69,7 +69,7 @@ jobs:
           files: dist/Word_Picks_*_macOS_Intel.zip
 
   build-macos-legacy-sierra:
-    runs-on: macos-13
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
