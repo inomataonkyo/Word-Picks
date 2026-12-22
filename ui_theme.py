@@ -1,6 +1,4 @@
-from PySide6.QtCore import QPoint, QRect, QSize, Qt
-from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPolygon, QPixmap
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QLayout, QPushButton
+from qt_compat import *
 
 class FlowLayout(QLayout):
     def __init__(self, parent=None, margin=0, spacing=6):

@@ -10,14 +10,7 @@ from collections import defaultdict
 from difflib import SequenceMatcher, get_close_matches
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QEvent, QMimeData, QPoint, QSettings, QSize, Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QColor, QDrag, QFontMetrics, QKeySequence, QPainter
-from PySide6.QtWidgets import (
-    QComboBox,
-    QApplication, QCheckBox, QDialog, QDoubleSpinBox, QFileDialog, QGraphicsDropShadowEffect,
-    QHBoxLayout, QInputDialog, QLabel, QLineEdit, QMainWindow, QMenu, QMessageBox,
-    QPushButton, QScrollArea, QSizePolicy, QSlider, QSplitter, QVBoxLayout, QWidget, QWidgetAction
-)
+from qt_compat import *
 
 from sfx_engine import (
     DEFAULT_BASE_DICT, LOW_WEIGHT_NOISE_WORDS, IndexBuilder, consonant_skeleton, english_to_pseudo_kana, create_demo_index,
@@ -25,7 +18,7 @@ from sfx_engine import (
     resolve_storage_dir, sync_gossip_dictionaries, to_katakana
 )
 from ui_theme import FlowLayout, RichTagChip, get_stylesheet, make_vector_icon
-from voice_engine import VoiceWorker
+from voice_engine import VoiceWorker, is_voice_available, detect_voice_backend
 
 # ==========================================
 # 定数・設定値（パス・UI寸法・DAW定義）
@@ -38,7 +31,7 @@ BASE_DICT_FILE = STORAGE_DIR / "base_dict.json"
 _BUNDLE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 _DEV_DICT_CANDIDATE = _BUNDLE_DIR / "base_dict.json"
 DEV_REPO_DIR = Path("/Volumes/iKonLab_SFX_Hub/Dev/iKonLab_SoundPick")
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 DEFAULT_GITHUB_REPO = "inomataonkyo/Word-Picks"
 if _DEV_DICT_CANDIDATE.exists():
     if not BASE_DICT_FILE.exists() or _DEV_DICT_CANDIDATE.stat().st_mtime > BASE_DICT_FILE.stat().st_mtime:
@@ -1151,6 +1144,10 @@ class SoundPickApp(QMainWindow):
         self.mic_btn.customContextMenuRequested.connect(self._show_mic_timeout_menu)
         self.mic_btn.clicked.connect(self._toggle_voice_input)
         sbox_row.addWidget(self.mic_btn)
+        if not is_voice_available():
+            _, _v_reason = detect_voice_backend()
+            self.mic_btn.setEnabled(False)
+            self.mic_btn.setToolTip(f"音声入力非対応環境: {_v_reason}")
         l1.addLayout(sbox_row)
 
         self.opt_layout = QHBoxLayout()
@@ -2754,6 +2751,26 @@ class SoundPickApp(QMainWindow):
                 QTimer.singleShot(0, lambda m=msg: self._flash_status(m))
 
             threading.Thread(target=_run_osa, daemon=True).start()
+        elif sys.platform == "win32":
+            keyword = DAW_DISPLAY_NAMES.get(self.target_daw, "Soundminer")
+            self._flash_status(f"{keyword} へ送信中...")
+            def _run_win():
+                ps_script = (
+                    f"$ws = New-Object -ComObject WScript.Shell; "
+                    f"$p = Get-Process | Where-Object {{ $_.MainWindowTitle -ne '' -and ($_.ProcessName -like '*{keyword}*' -or $_.MainWindowTitle -like '*{keyword}*') }} | Select-Object -First 1; "
+                    f"if (-not $p) {{ Write-Output 'NOT_RUNNING'; exit 0 }}; "
+                    f"if ($ws.AppActivate($p.Id)) {{ Start-Sleep -Milliseconds 150; $ws.SendKeys('^f'); Start-Sleep -Milliseconds 80; $ws.SendKeys('^v'); Start-Sleep -Milliseconds 80; $ws.SendKeys('{{ENTER}}'); Write-Output $p.ProcessName }} else {{ Write-Output 'ERR:ACTIVATE' }}"
+                )
+                res = subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], capture_output=True, text=True)
+                out = res.stdout.strip()
+                if out == "NOT_RUNNING":
+                    msg = f"コピー完了 (※{keyword} が起動していません)"
+                elif out.startswith("ERR:") or res.returncode != 0:
+                    msg = f"コピー完了 (Ctrl+Vで貼付): {query_text}"
+                else:
+                    msg = f"{out} へ送信完了！"
+                QTimer.singleShot(0, lambda m=msg: self._flash_status(m))
+            threading.Thread(target=_run_win, daemon=True).start()
         else:
             self._flash_status(f"コピー完了 (Ctrl+Vで貼付): {query_text}")
 
@@ -3080,7 +3097,7 @@ class SoundPickApp(QMainWindow):
         self._flash_status(err_msg)
 
     def _create_new_db(self):
-        from PySide6.QtWidgets import QInputDialog
+        from qt_compat import QInputDialog
         import time as _t_db
         val, ok = QInputDialog.getText(
             self,
@@ -3110,7 +3127,7 @@ class SoundPickApp(QMainWindow):
         self._flash_status(f"新しいデータベース「{new_name}」を作成し切り替えました")
 
     def _rename_current_db(self):
-        from PySide6.QtWidgets import QInputDialog
+        from qt_compat import QInputDialog
         active_p = self._get_active_db_path()
         cur_name = "メインライブラリ"
         try:
@@ -3205,7 +3222,7 @@ class SoundPickApp(QMainWindow):
             self._start_indexing(urls[0].toLocalFile())
 
     def _prompt_import_target_db(self, source_name: str):
-        from PySide6.QtWidgets import QDialog, QVBoxLayout, QRadioButton, QLineEdit, QDialogButtonBox, QLabel
+        from qt_compat import QDialog, QVBoxLayout, QRadioButton, QLineEdit, QDialogButtonBox, QLabel
         active_p = self._get_active_db_path()
         cur_name = "メインライブラリ"
         try:
@@ -3284,10 +3301,10 @@ class SoundPickApp(QMainWindow):
 
     def _prompt_initial_ssd_import(self):
         try:
-            if not (str(STORAGE_DIR).startswith("/Volumes/")):
+            if STORAGE_DIR.name != "launcher_data":
                 return
             import sync_manager as _sm
-            from PySide6.QtWidgets import QCheckBox
+            from qt_compat import QCheckBox
             if self.user_dict.get("skip_portable_setup_guide"):
                 return
 
@@ -3491,7 +3508,7 @@ class SoundPickApp(QMainWindow):
 
 
     def _configure_github_repo(self):
-        from PySide6.QtWidgets import QInputDialog
+        from qt_compat import QInputDialog
         cur = self._get_github_repo()
         val, ok = QInputDialog.getText(self, "GitHub リポジトリ設定", "GitHub リポジトリ名（OWNER/REPO 形式）:", text=cur)
         if ok and "/" in val.strip():
@@ -3551,7 +3568,7 @@ class SoundPickApp(QMainWindow):
 
 
     def _publish_dict_to_github(self):
-        from PySide6.QtWidgets import QInputDialog
+        from qt_compat import QInputDialog
         import subprocess, datetime
         if not DEV_REPO_DIR.exists():
             QMessageBox.warning(self, "開発フォルダ未検出", f"開発フォルダが見つかりません:\n{DEV_REPO_DIR}")
@@ -3724,7 +3741,7 @@ class _SimpleBridge(QObject):
             self._start_indexing(urls[0].toLocalFile())
 
     def _prompt_import_target_db(self, source_name: str):
-        from PySide6.QtWidgets import QDialog, QVBoxLayout, QRadioButton, QLineEdit, QDialogButtonBox, QLabel
+        from qt_compat import QDialog, QVBoxLayout, QRadioButton, QLineEdit, QDialogButtonBox, QLabel
         active_p = self._get_active_db_path()
         cur_name = "メインライブラリ"
         try:
@@ -3825,7 +3842,7 @@ if __name__ == "__main__":
     if str(STORAGE_DIR).startswith("/Volumes/") and getattr(sys, "frozen", False):
         _p_icon = Path(sys.executable).resolve().parent.parent / "Resources/WordPicks_Portable.icns"
         if _p_icon.exists():
-            from PySide6.QtGui import QIcon
+            from qt_compat import QIcon
             app.setWindowIcon(QIcon(str(_p_icon)))
     win = SoundPickApp()
     win.show()

@@ -111,7 +111,18 @@ def resolve_storage_dir() -> Path:
 
     # /Dev/ 配下での開発時はローカル共有領域を使用し、本番外付けSSD配置時のみ同階層の launcher_data を使う
     is_dev = "/Dev/" in str(app_base)
-    is_external = (not is_dev and str(app_base).startswith("/Volumes/")) or (app_base / "launcher_data").exists()
+    win_external = False
+    if sys.platform == "win32" and not is_dev:
+        drive = getattr(app_base, "drive", "").upper()
+        if drive and drive != "C:":
+            win_external = True
+        try:
+            import ctypes
+            if drive and ctypes.windll.kernel32.GetDriveTypeW(drive + "\\") == 2:
+                win_external = True
+        except Exception:
+            pass
+    is_external = (not is_dev and (str(app_base).startswith("/Volumes/") or win_external)) or (app_base / "launcher_data").exists()
     if is_external:
         data_dir = app_base / "launcher_data"
         data_dir.mkdir(parents=True, exist_ok=True)

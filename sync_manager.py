@@ -5,7 +5,8 @@ import uuid
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-HOST_STORAGE_DIR = Path("/Users/Shared/iKonLab_Word_Picks")
+import os, sys
+HOST_STORAGE_DIR = Path("/Users/Shared/iKonLab_Word_Picks") if sys.platform == "darwin" else Path(os.environ.get("PUBLIC", r"C:\Users\Public")) / "iKonLab_Word_Picks"
 
 
 def _read_json(path: Path, default):
