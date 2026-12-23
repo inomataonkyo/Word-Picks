@@ -575,6 +575,9 @@ class SoundPickApp(QMainWindow):
         self.selected_tokens = []
         self.active_group_seed = ""
         self._last_search_snapshot = None
+        self._initial_manual_query = ""
+        self._initial_search_snapshot = None
+        self._initial_manual_query = ""
         self.chip_buttons = []
         self.chip_tokens = []
         self.focused_chip_idx = -1
@@ -2508,6 +2511,8 @@ class SoundPickApp(QMainWindow):
     def _update_suggestions(self, raw_text: str):
         _pre = getattr(self, "_precomputed_async", None)
         _q_clean = (raw_text or "").strip()
+        if _q_clean and not getattr(self, "selected_tokens", []):
+            self._initial_manual_query = _q_clean
         if _q_clean or getattr(self, 'selected_tokens', []):
             _cur_state = (tuple(self.selected_tokens), getattr(self, 'precision_pct', 50), getattr(self, 'rel_limit', 15))
             if not _pre or _pre[0] != _q_clean or len(_pre) < 4 or _pre[3] != _cur_state:
@@ -2546,9 +2551,13 @@ class SoundPickApp(QMainWindow):
             syn_items = [(f"{t} ({c:,})" if c > 0 else t, t) for t, c in cands]
             if _q_clean and syn_items:
                 self._last_search_snapshot = (seed, list(syn_items))
+                if not getattr(self, "selected_tokens", []):
+                    self._initial_search_snapshot = (seed, list(syn_items))
             if syn_items:
                 self._add_suggest_section(f"「{seed}」の候補・紐付け単語（件数順）", syn_items)
             elif last_word:
+                if not getattr(self, "selected_tokens", []):
+                    self._initial_search_snapshot = (last_word, [])
                 if (not last_word.isascii() and len(last_word) >= 2) or (last_word.isascii() and len(last_word) >= 3):
                     self.last_failed_query, self.last_failed_time = last_word, time.time()
                 self._add_suggest_section("一致候補なし（Returnで手入力確定）", [(f"そのまま確定: {last_word}", last_word)])
@@ -2700,11 +2709,18 @@ class SoundPickApp(QMainWindow):
 
     def _dispatch_query(self, query_text: str):
         QApplication.clipboard().setText(query_text)
+        init_q = getattr(self, "_initial_manual_query", "")
         self.selected_tokens.clear()
+        self.active_group_seed = init_q
+        self.search_input.blockSignals(True)
         self.search_input.clear()
+        self.search_input.blockSignals(False)
         self.focused_chip_idx = -1
         self._rebuild_active_chips()
         self._refresh_preview()
+        if init_q:
+            self._precomputed_async = None
+            self._update_suggestions(init_q)
         if self.action_mode == "COPY":
             self._flash_status(f"コピー完了: {query_text}")
             return
@@ -2795,6 +2811,7 @@ class SoundPickApp(QMainWindow):
         self.selected_tokens.clear()
         self.active_group_seed = ""
         self._last_search_snapshot = None
+        self._initial_search_snapshot = None
         self.search_input.clear()
         self.focused_chip_idx = -1
         self._rebuild_active_chips()
