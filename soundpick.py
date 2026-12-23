@@ -2700,14 +2700,6 @@ class SoundPickApp(QMainWindow):
 
     def _dispatch_query(self, query_text: str):
         QApplication.clipboard().setText(query_text)
-        self.selected_tokens.clear()
-        self.active_group_seed = ""
-        self._last_search_snapshot = None
-        self.search_input.clear()
-        self.focused_chip_idx = -1
-        self._rebuild_active_chips()
-        self._refresh_preview()
-        self._update_suggestions("")
         if self.action_mode == "COPY":
             self._flash_status(f"コピー完了: {query_text}")
             return
