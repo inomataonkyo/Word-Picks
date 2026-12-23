@@ -576,6 +576,8 @@ class SoundPickApp(QMainWindow):
         self.active_group_seed = ""
         self._last_search_snapshot = None
         self._initial_manual_query = ""
+        self._override_bg_query = ""
+        self._override_bg_query = ""
         self._initial_search_snapshot = None
         self._initial_manual_query = ""
         self.chip_buttons = []
@@ -2286,6 +2288,7 @@ class SoundPickApp(QMainWindow):
     def _on_text_changed(self, text: str):
         self.focused_chip_idx = -1
         if text.strip():
+            self._override_bg_query = ""
             self.active_group_seed = text.strip()
             self._update_suggestions(text)
         else:
@@ -2493,13 +2496,14 @@ class SoundPickApp(QMainWindow):
     def _on_async_suggestions_ready(self, req_id: int, raw_q: str, cands: list, cooc: list):
         if req_id != getattr(self, "_bg_req_id", 0):
             return
-        if raw_q != self.search_input.text().strip():
+        _expected_q = self.search_input.text().strip() or getattr(self, "_override_bg_query", "")
+        if raw_q != _expected_q:
             return
         self._precomputed_async = (raw_q, cands, cooc, (tuple(self.selected_tokens), getattr(self, 'precision_pct', 50), getattr(self, 'rel_limit', 15)))
         self._update_suggestions(self.search_input.text())
 
     def _launch_single_bg_worker(self):
-        _q_clean = self.search_input.text().strip()
+        _q_clean = self.search_input.text().strip() or getattr(self, "_override_bg_query", "")
         if not _q_clean and not getattr(self, "selected_tokens", []):
             return
         self._bg_req_id = getattr(self, "_bg_req_id", 0) + 1
@@ -2719,6 +2723,7 @@ class SoundPickApp(QMainWindow):
         self._rebuild_active_chips()
         self._refresh_preview()
         if init_q:
+            self._override_bg_query = init_q
             self._precomputed_async = None
             self._update_suggestions(init_q)
         if self.action_mode == "COPY":
