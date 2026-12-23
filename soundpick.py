@@ -2700,14 +2700,21 @@ class SoundPickApp(QMainWindow):
 
     def _dispatch_query(self, query_text: str):
         QApplication.clipboard().setText(query_text)
+        self.selected_tokens.clear()
+        self.search_input.clear()
+        self.focused_chip_idx = -1
+        self._rebuild_active_chips()
+        self._refresh_preview()
         if self.action_mode == "COPY":
             self._flash_status(f"コピー完了: {query_text}")
             return
         if sys.platform == "darwin":
             if self.is_pinned:
+                _keep_geo = self.geometry()
                 self.temp_unpinned = True
                 self.setWindowFlags(self.windowFlags() & ~Qt.WindowStaysOnTopHint)
                 self.show()
+                self.setGeometry(_keep_geo)
             keyword = DAW_DISPLAY_NAMES.get(self.target_daw, "Soundminer")
             self._flash_status(f"{keyword} へ送信中...")
             sc = f"""
