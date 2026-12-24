@@ -2715,9 +2715,6 @@ class SoundPickApp(QMainWindow):
         return " ".join(tokens)
 
     def _prompt_accessibility_guide(self):
-        if getattr(self, "_ax_guide_shown", False):
-            return
-        self._ax_guide_shown = True
         app_bundle = next((p for p in Path(sys.executable).resolve().parents if p.suffix == ".app"), None)
         is_ext = bool(app_bundle and str(app_bundle).startswith("/Volumes/"))
         target_label = f"外付けドライブ（{app_bundle.parent}）の「Word Picks (Portable)」" if is_ext else "Mac本体（アプリケーションフォルダ）の「Word Picks」"
@@ -2764,6 +2761,16 @@ class SoundPickApp(QMainWindow):
             self._flash_status(f"コピー完了: {query_text}")
             return
         if sys.platform == "darwin":
+            try:
+                import ctypes, ctypes.util
+                _ax_lib = ctypes.cdll.LoadLibrary(ctypes.util.find_library("ApplicationServices"))
+                _ax_lib.AXIsProcessTrusted.restype = ctypes.c_bool
+                if not _ax_lib.AXIsProcessTrusted():
+                    self._flash_status("コピー完了（※アクセシビリティ権限の登録が必要です）")
+                    self._prompt_accessibility_guide()
+                    return
+            except Exception:
+                pass
             if self.is_pinned:
                 _keep_geo = self.geometry()
                 self.temp_unpinned = True
@@ -3906,6 +3913,8 @@ if __name__ == "__main__":
                     subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(_app_b)], capture_output=True)
                     subprocess.run(["touch", str(_app_b)], capture_output=True)
                     subprocess.run(["/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", str(_app_b)], capture_output=True)
+                    subprocess.Popen(["open", "-n", str(_app_b)])
+                    sys.exit(0)
     app = QApplication(sys.argv)
     if str(STORAGE_DIR).startswith("/Volumes/") and getattr(sys, "frozen", False):
         _p_icon = Path(sys.executable).resolve().parent.parent / "Resources/WordPicks_Portable.icns"
