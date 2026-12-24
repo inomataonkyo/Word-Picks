@@ -2714,6 +2714,37 @@ class SoundPickApp(QMainWindow):
             return " OR ".join(tokens)
         return " ".join(tokens)
 
+    def _prompt_accessibility_guide(self):
+        if getattr(self, "_ax_guide_shown", False):
+            return
+        self._ax_guide_shown = True
+        app_bundle = next((p for p in Path(sys.executable).resolve().parents if p.suffix == ".app"), None)
+        is_ext = bool(app_bundle and str(app_bundle).startswith("/Volumes/"))
+        target_label = f"外付けドライブ（{app_bundle.parent}）の「Word Picks (Portable)」" if is_ext else "Mac本体（アプリケーションフォルダ）の「Word Picks」"
+        list_name = "Word Picks (Portable)" if is_ext else "Word Picks"
+        dlg = QMessageBox(self)
+        dlg.setWindowTitle("自動送信のアクセス権限設定")
+        dlg.setIcon(QMessageBox.Information)
+        dlg.setText(
+            f"{target_label}から自動送信を行うには、\n"
+            "macOS の「アクセシビリティ」許可の再登録が必要です。"
+        )
+        dlg.setInformativeText(
+            f"＜設定手順（アプリ更新時や別のSSDへ差し替えた場合も同様です）＞\n"
+            f"1. 下のボタンから「アクセシビリティ」設定画面を開きます。\n"
+            f"2. 一覧に既に「{list_name}」がある場合は、選択して下の\n"
+            f"　「−」ボタンで一度削除してください（※スイッチの切替だけでは更新されません）。\n"
+            f"3.「＋」ボタンを押し、同時に Finder で開かれた\n"
+            f"　「Word Picks」を選択して追加（またはドラッグ＆ドロップ）してください。"
+        )
+        btn_open = dlg.addButton("アクセシビリティ設定とFinderを開く", QMessageBox.AcceptRole)
+        dlg.addButton("閉じる", QMessageBox.RejectRole)
+        exec_dialog(dlg)
+        if dlg.clickedButton() == btn_open:
+            subprocess.Popen(["open", "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"])
+            if app_bundle and app_bundle.exists():
+                subprocess.Popen(["open", "-R", str(app_bundle)])
+
     def _dispatch_query(self, query_text: str):
         QApplication.clipboard().setText(query_text)
         init_q = getattr(self, "_initial_manual_query", "")
@@ -2768,7 +2799,8 @@ class SoundPickApp(QMainWindow):
                 if out == "NOT_RUNNING":
                     msg = f"コピー完了（※{keyword} が起動していません）"
                 elif out.startswith("ERR:") or res.returncode != 0:
-                    msg = "コピー完了（※アクセシビリティ権限を確認してください）"
+                    msg = "コピー完了（※アクセシビリティ権限の再登録が必要です）"
+                    QTimer.singleShot(0, self._prompt_accessibility_guide)
                 else:
                     msg = f"{out} へ送信完了！"
                 QTimer.singleShot(0, lambda m=msg: self._flash_status(m))
@@ -3859,8 +3891,15 @@ if __name__ == "__main__":
                 import plistlib
                 with open(_pl_p, "rb") as _f:
                     _pl = plistlib.load(_f)
-                if _pl.get("CFBundleIconFile") != "WordPicks_Portable.icns":
+                if (
+                    _pl.get("CFBundleIconFile") != "WordPicks_Portable.icns"
+                    or _pl.get("CFBundleIdentifier") != "com.ikonlab.wordpicks.portable"
+                    or _pl.get("CFBundleDisplayName") != "Word Picks (Portable)"
+                ):
                     _pl["CFBundleIconFile"] = "WordPicks_Portable.icns"
+                    _pl["CFBundleIdentifier"] = "com.ikonlab.wordpicks.portable"
+                    _pl["CFBundleDisplayName"] = "Word Picks (Portable)"
+                    _pl["CFBundleName"] = "Word Picks (Portable)"
                     with open(_pl_p, "wb") as _f:
                         plistlib.dump(_pl, _f)
                     subprocess.run(["xattr", "-cr", str(_app_b)], capture_output=True)
