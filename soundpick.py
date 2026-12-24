@@ -2455,13 +2455,14 @@ class SoundPickApp(QMainWindow):
         sel_lows = {s.lower() for s in anchors}
         co_scores = defaultdict(int)
 
-        for anc in reversed(anchors):
+        for rev_i, anc in enumerate(reversed(anchors)):
+            boost = 1.8 if (rev_i == 0 and len(anchors) >= 2) else 1.0
             lookup_keys = [anc.lower(), anc] + [e.lower() for e in self.ja_to_en.get(to_katakana(anc).lower(), [])]
             anc_doc_ids = set()
             for lk in dict.fromkeys(lookup_keys):
                 for idx, cw in enumerate(co_src.get(lk, [])):
                     if cw.lower() not in sel_lows:
-                        co_scores[cw.lower()] += max(1, MAX_CO_ITEMS - idx)
+                        co_scores[cw.lower()] += int(max(1, MAX_CO_ITEMS - idx) * boost)
                 if lk in w_docs:
                     anc_doc_ids.update(w_docs[lk])
 
@@ -2574,6 +2575,8 @@ class SoundPickApp(QMainWindow):
         self.suggest_vbox.addStretch()
 
     def _on_chip_clicked(self, token: str):
+        self._override_bg_query = ""
+        self._precomputed_async = None
         scores = self.user_dict.setdefault("adopt_scores", {})
         scores[token] = scores.get(token, 0) + 1
         if self.last_failed_query and (time.time() - self.last_failed_time) < 25.0 and self.last_failed_query != token:
