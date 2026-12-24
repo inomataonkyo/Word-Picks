@@ -1788,11 +1788,20 @@ class SoundPickApp(QMainWindow):
             else:
                 self._update_meta_tooltip()
         if hasattr(self, "folder_chk"):
-            self.folder_chk.setEnabled(not is_pt_import)
-            if is_pt_import:
-                self.folder_chk.setToolTip("PT Audio Importでは常にフォルダ名も検索されます")
+            is_sm_mode = (getattr(self, "target_daw", "") == "SM")
+            if is_sm_mode:
+                self.include_folder = False
+                self.folder_chk.blockSignals(True)
+                self.folder_chk.setChecked(False)
+                self.folder_chk.blockSignals(False)
+                self.folder_chk.setEnabled(False)
+                self.folder_chk.setToolTip("Soundminer では通常検索にフォルダ名も含まれるため無効化されています")
             else:
-                self.folder_chk.setToolTip("フォルダパス内の単語も検索対象に含める")
+                self.folder_chk.setEnabled(not is_pt_import)
+                if is_pt_import:
+                    self.folder_chk.setToolTip("PT Audio Importでは常にフォルダ名も検索されます")
+                else:
+                    self.folder_chk.setToolTip("フォルダパス内の単語も検索対象に含める")
         if changed:
             self._cached_vocab = None
 
@@ -2727,6 +2736,28 @@ class SoundPickApp(QMainWindow):
         self.total_hit_lbl.setStyleSheet(f"font-weight: bold; color: {tot_col}; background: transparent;")
         self.total_hit_lbl.setText(f"計 {total:,} 件")
 
+    def _resolve_sm_japanese_tokens(self, tokens: list):
+        en_tokens = [t for t in tokens if t.isascii()]
+        ja_tokens = [t for t in tokens if not t.isascii()]
+        if len(ja_tokens) == 0:
+            return en_tokens
+        if len(ja_tokens) == 1:
+            return en_tokens + ja_tokens
+        dlg = QMessageBox(self)
+        dlg.setWindowTitle("Soundminer 日本語OR検索の選択")
+        dlg.setIcon(QMessageBox.Question)
+        dlg.setText("Soundminer の仕様上、OR検索に含められる日本語は1単語のみです。どちらを残しますか？")
+        dlg.setInformativeText("※選択した日本語は、送信される検索クエリの最後尾に自動配置されます（画面のチップ並び順は変わりません）。")
+        btns = {}
+        for jt in ja_tokens:
+            btns[dlg.addButton(f"「{jt}」を残す", QMessageBox.AcceptRole)] = jt
+        btn_cancel = dlg.addButton("キャンセル", QMessageBox.RejectRole)
+        exec_dialog(dlg)
+        clicked = dlg.clickedButton()
+        if clicked == btn_cancel or clicked not in btns:
+            return None
+        return en_tokens + [btns[clicked]]
+
     def _build_dispatch_query(self) -> str:
         tokens = list(self.selected_tokens)
         raw = self.search_input.text().strip()
@@ -2736,7 +2767,11 @@ class SoundPickApp(QMainWindow):
             return ""
         logic = "AND" if self.target_daw == "PT" else self.daw_logic.get(self.target_daw, "OR")
         if self.target_daw == "SM":
-            has_m, has_f = self.include_meta, self.include_folder
+            resolved = self._resolve_sm_japanese_tokens(tokens)
+            if resolved is None:
+                return ""
+            tokens = resolved
+            has_m, has_f = self.include_meta, False
             if has_m and not has_f:
                 return ", ".join(tokens) if logic == "OR" else " ".join(tokens)
             elif not has_m and not has_f:
