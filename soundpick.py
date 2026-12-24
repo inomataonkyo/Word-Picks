@@ -790,16 +790,56 @@ class SoundPickApp(QMainWindow):
             USER_DICT_FILE.write_text(json.dumps({"ja_to_en": {}, "adopt_scores": {}, "favorites": [], "recent_history": []}, ensure_ascii=False, indent=2), encoding="utf-8")
         self._get_active_db_path()
 
+    def _prewarm_search_cache(self):
+        def _warm():
+            try:
+                to_katakana("あしおと")
+                self._find_candidates("a", limit=5)
+                self._find_candidates("あ", limit=5)
+            except Exception:
+                pass
+        threading.Thread(target=_warm, daemon=True).start()
+
+    def _run_bg_ssd_sync(self, notify_empty=False):
+        if getattr(self, "_ssd_sync_running", False):
+            return
+        self._ssd_sync_running = True
+        self._flash_status("🔄 外付けドライブと同期中...", 15000)
+        def _worker():
+            logs = []
+            try:
+                import sync_manager as _sm
+                logs = _sm.sync_all_connected_ssds(STORAGE_DIR) or []
+            except Exception:
+                pass
+            def _on_done():
+                self._ssd_sync_running = False
+                if logs:
+                    active_db = self._get_active_db_path()
+                    self.index_data = self._load_db_fast(active_db)
+                    self._refresh_db_combo()
+                    self._reload_dict(force=True)
+                    self.__dict__.setdefault("_cache__find_candidates", {}).clear()
+                    self._update_suggestions(self.search_input.text())
+                    self._flash_status(f"✅ 同期完了: {logs}", 5000)
+                else:
+                    if notify_empty:
+                        self._flash_status("✅ 同期完了（最新の状態です）", 3000)
+                    else:
+                        self._flash_status("", 1)
+                self._prewarm_search_cache()
+            QTimer.singleShot(0, _on_done)
+        threading.Thread(target=_worker, daemon=True).start()
+
     def _load_all_data(self):
-        try:
-            import sync_manager as _sm
-            _sm.sync_all_connected_ssds(STORAGE_DIR)
-        except Exception:
-            pass
         """インデックス・マスター辞書・共有辞書・個人辞書をメモリに読み込む"""
         active_db = self._get_active_db_path()
         self.index_data = self._load_db_fast(active_db)
         self._refresh_db_combo()
+        self._prewarm_search_cache()
+        if not getattr(self, "_initial_bg_sync_scheduled", False):
+            self._initial_bg_sync_scheduled = True
+            QTimer.singleShot(300, lambda: self._run_bg_ssd_sync(notify_empty=False))
         self.base_dict = json.loads(BASE_DICT_FILE.read_text(encoding="utf-8"))
         self.shared_dict = json.loads(SHARED_DICT_FILE.read_text(encoding="utf-8"))
         self.user_dict = json.loads(USER_DICT_FILE.read_text(encoding="utf-8"))
@@ -2744,6 +2784,17 @@ class SoundPickApp(QMainWindow):
 
     def _dispatch_query(self, query_text: str):
         QApplication.clipboard().setText(query_text)
+        if self.action_mode != "COPY" and sys.platform == "darwin":
+            try:
+                import ctypes, ctypes.util
+                _ax_lib = ctypes.cdll.LoadLibrary(ctypes.util.find_library("ApplicationServices"))
+                _ax_lib.AXIsProcessTrusted.restype = ctypes.c_bool
+                if not _ax_lib.AXIsProcessTrusted():
+                    self._flash_status("コピー完了（※アクセシビリティ権限の登録が必要です）")
+                    self._prompt_accessibility_guide()
+                    return
+            except Exception:
+                pass
         init_q = getattr(self, "_initial_manual_query", "")
         self.selected_tokens.clear()
         self.active_group_seed = init_q
@@ -2761,16 +2812,6 @@ class SoundPickApp(QMainWindow):
             self._flash_status(f"コピー完了: {query_text}")
             return
         if sys.platform == "darwin":
-            try:
-                import ctypes, ctypes.util
-                _ax_lib = ctypes.cdll.LoadLibrary(ctypes.util.find_library("ApplicationServices"))
-                _ax_lib.AXIsProcessTrusted.restype = ctypes.c_bool
-                if not _ax_lib.AXIsProcessTrusted():
-                    self._flash_status("コピー完了（※アクセシビリティ権限の登録が必要です）")
-                    self._prompt_accessibility_guide()
-                    return
-            except Exception:
-                pass
             if self.is_pinned:
                 _keep_geo = self.geometry()
                 self.temp_unpinned = True
@@ -3461,23 +3502,8 @@ class SoundPickApp(QMainWindow):
             QMessageBox.warning(self, "引き継ぎエラー", f"外付けSSDへの引き継ぎ中にエラーが発生しました:\n{e}")
 
     def _sync_external_ssds_now(self):
-        import sync_manager as _sm
-        try:
-            logs = _sm.sync_all_connected_ssds(STORAGE_DIR)
-            self._load_all_data()
-            self._refresh_db_combo()
-            self._ensure_unified_dict(force=True)
-            self.__dict__.setdefault("_cache__find_candidates", {}).clear()
-            self._update_suggestions(self.search_input.text())
-            if logs:
-                detail = "\n".join(logs)
-                self._flash_status("外付けSSDとの双方向同期が完了しました！")
-                QMessageBox.information(self, "双方向同期完了", f"最新データの積み上げ同期が完了しました。\n\n{detail}")
-            else:
-                self._flash_status("同期対象の外付けSSDが見つかりませんでした")
-                QMessageBox.information(self, "双方向同期", "現在接続されている同期対象の外付けSSDが見つかりませんでした。\n先に「外付けSSDへデータ一式を引き継ぎ（コピー）...」を実行してください。")
-        except Exception as e:
-            QMessageBox.warning(self, "同期エラー", f"同期中にエラーが発生しました:\n{e}")
+        self._run_bg_ssd_sync(notify_empty=True)
+
 
     def _show_settings_menu(self):
         menu = QMenu(self)
@@ -3891,6 +3917,13 @@ if __name__ == "__main__":
     if getattr(sys, "frozen", False) and sys.platform == "darwin" and str(Path(sys.executable).resolve()).startswith("/Volumes/"):
         _app_b = next((p for p in Path(sys.executable).resolve().parents if p.suffix == ".app"), None)
         if _app_b:
+            _target_b = _app_b.parent / "Word Picks (Portable).app"
+            if _app_b.name != "Word Picks (Portable).app" and not _target_b.exists():
+                try:
+                    _app_b.rename(_target_b)
+                    _app_b = _target_b
+                except Exception:
+                    pass
             subprocess.run(["dot_clean", "-m", str(_app_b)], capture_output=True)
             _pl_p = _app_b / "Contents/Info.plist"
             _port_icns = _app_b / "Contents/Resources/WordPicks_Portable.icns"
