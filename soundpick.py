@@ -2500,7 +2500,7 @@ class SoundPickApp(QMainWindow):
         if raw_q != _expected_q:
             return
         self._precomputed_async = (raw_q, cands, cooc, (tuple(self.selected_tokens), getattr(self, 'precision_pct', 50), getattr(self, 'rel_limit', 15)))
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(_expected_q)
 
     def _launch_single_bg_worker(self):
         _q_clean = self.search_input.text().strip() or getattr(self, "_override_bg_query", "")
