@@ -738,7 +738,7 @@ class SoundPickApp(QMainWindow):
                 v.clear()
             else:
                 setattr(self, ca, None)
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
         self._flash_status(f"データベースを切り替えました: {label_text}")
 
     def _on_db_combo_changed(self, idx: int):
@@ -820,7 +820,7 @@ class SoundPickApp(QMainWindow):
                     self._refresh_db_combo()
                     self._reload_dict(force=True)
                     self.__dict__.setdefault("_cache__find_candidates", {}).clear()
-                    self._update_suggestions(self.search_input.text())
+                    self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
                     self._flash_status(f"✅ 同期完了: {logs}", 5000)
                 else:
                     if notify_empty:
@@ -860,7 +860,7 @@ class SoundPickApp(QMainWindow):
         if merged > 0:
             self._load_all_data()
             self._refresh_drawer_lists()
-            self._update_suggestions(self.search_input.text())
+            self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
         if hasattr(self, "_rebuild_drawer_lists"):
             self._rebuild_drawer_lists()
             self._flash_status(f"外部SSDと辞書を自動同期 ({merged}件)")
@@ -1705,13 +1705,13 @@ class SoundPickApp(QMainWindow):
         self._precomputed_async = None
         self.settings.setValue("precision_pct", self.precision_pct)
         self.prec_lbl.setText(f"候補・紐付け単語の検索精度: {self.precision_pct}% {'（規定値）' if self.precision_pct == 50 else ''}")
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
 
     def _on_rel_slider_changed(self, val: int):
         self.rel_limit = 50 - val
         self.settings.setValue("rel_limit", self.rel_limit)
         self.rel_lbl.setText(f"一緒に使われやすい関連語の表示数: {self.rel_limit}件 {'（規定値）' if self.rel_limit == 25 else ''}")
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
 
     def _reset_sliders_default(self):
         self.prec_slider.setValue(25)
@@ -1725,7 +1725,7 @@ class SoundPickApp(QMainWindow):
         self._apply_search_scope(self.include_meta, self.include_folder)
         self._apply_theme_and_styles()
         self._refresh_preview()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
 
     def _current_scope_key(self) -> str:
         return f"PT_{self.pt_mode}" if self.target_daw == "PT" else self.target_daw
@@ -1847,7 +1847,7 @@ class SoundPickApp(QMainWindow):
             self._flash_status(f"{mode_names.get(sk, daw)}（{scope_str}）")
         self._apply_theme_and_styles()
         self._refresh_preview()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
 
     def _toggle_action(self):
         self.action_mode = "COPY" if self.action_mode == "PASTE" else "PASTE"
@@ -1862,7 +1862,7 @@ class SoundPickApp(QMainWindow):
             self.status_lbl.setStyleSheet(f"font-size: {self._status_font_px()}px; color: {col}; font-weight: bold;")
         self._apply_theme_and_styles()
         self._refresh_preview()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
 
     def _on_meta_chk(self, state):
         self.include_meta = bool(state)
@@ -1873,7 +1873,7 @@ class SoundPickApp(QMainWindow):
         self._announce_search_scope()
         self._refresh_preview()
         # removed dead hook: self._refresh_inline_hints(self.search_input.text())
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
 
     def _on_folder_chk(self, state):
         self.include_folder = bool(state)
@@ -1881,7 +1881,7 @@ class SoundPickApp(QMainWindow):
         self._save_current_scope()
         self._announce_search_scope()
         self._refresh_preview()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
 
     def _safe_main_min_w(self, z_scale: float) -> int:
         if z_scale <= 0.80:
@@ -3267,7 +3267,7 @@ class SoundPickApp(QMainWindow):
             else: setattr(self, ca, None)
         self._load_all_data()
         self._refresh_db_combo()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
         self._flash_status(f"新しいデータベース「{new_name}」を作成し切り替えました")
 
     def _rename_current_db(self):
@@ -3298,14 +3298,14 @@ class SoundPickApp(QMainWindow):
             self.settings.setValue("active_db_id", self._list_databases()[0][0])
             self._load_all_data()
             self._refresh_db_combo()
-            self._update_suggestions(self.search_input.text())
+            self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
             self._flash_status("データベースを削除しました")
 
 
     def _toggle_hint_setting(self, key: str, checked: bool):
         self.settings.setValue(key, bool(checked))
         self.settings.sync()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
         self._refresh_drawer_lists()
 
     def _manual_learn_dialog(self):
@@ -3319,7 +3319,7 @@ class SoundPickApp(QMainWindow):
                         lst.append(w2)
                     f_path.write_text(json.dumps(d_obj, ensure_ascii=False, indent=2), encoding="utf-8")
                 self._rebuild_lookup_tables()
-                self._update_suggestions(self.search_input.text())
+                self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
                 self._flash_status(f"紐付け完了: {w1} ⇔ {w2}")
 
     def _toggle_pin(self):
@@ -3440,7 +3440,7 @@ class SoundPickApp(QMainWindow):
         self._update_db_catalog_entry(self._get_active_db_path(), self.index_data)
         self._refresh_db_combo()
         self._refresh_drawer_lists()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
         self._flash_status(msg)
 
     def _prompt_initial_ssd_import(self):
@@ -3671,7 +3671,7 @@ class SoundPickApp(QMainWindow):
                 self._ensure_unified_dict(force=True)
                 self.__dict__.setdefault("_cache__find_candidates", {}).clear()
                 self.__dict__.setdefault("_cache__get_cooccurrence_items", {}).clear()
-                self._update_suggestions(self.search_input.text())
+                self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
                 self._flash_status(f"公式マスター辞書を最新に更新しました ({msg})")
                 QMessageBox.information(self, "更新完了", f"公式マスター辞書を最新に更新しました。\n{msg}")
             except Exception as exc:
@@ -3809,7 +3809,7 @@ class _SimpleBridge(QObject):
     def _toggle_hint_setting(self, key: str, checked: bool):
         self.settings.setValue(key, bool(checked))
         self.settings.sync()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
         self._refresh_drawer_lists()
 
     def _manual_learn_dialog(self):
@@ -3823,7 +3823,7 @@ class _SimpleBridge(QObject):
                         lst.append(w2)
                     f_path.write_text(json.dumps(d_obj, ensure_ascii=False, indent=2), encoding="utf-8")
                 self._rebuild_lookup_tables()
-                self._update_suggestions(self.search_input.text())
+                self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
                 self._flash_status(f"紐付け完了: {w1} ⇔ {w2}")
 
     def _toggle_pin(self):
@@ -3944,7 +3944,7 @@ class _SimpleBridge(QObject):
         self._update_db_catalog_entry(self._get_active_db_path(), self.index_data)
         self._refresh_db_combo()
         self._refresh_drawer_lists()
-        self._update_suggestions(self.search_input.text())
+        self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
         self._flash_status(msg)
 
 
