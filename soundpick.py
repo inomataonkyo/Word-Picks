@@ -55,15 +55,16 @@ if getattr(sys, "frozen", False) and sys.platform == "darwin" and str(Path(sys.e
                 subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(_app_b)], capture_output=True)
                 subprocess.run(["touch", str(_app_b)], capture_output=True)
                 subprocess.run(["/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", str(_app_b)], capture_output=True)
-                import shlex
-                _cmd = f"sleep 0.6 && open -n {shlex.quote(str(_app_b))}"
+                _as_path = str(_app_b).replace('\\', '\\\\').replace('"', '\\"')
+                _as_cmd = f'do shell script "sleep 0.7 && open -n \"{_as_path}\""'
                 subprocess.Popen(
-                    ["/bin/sh", "-c", _cmd],
+                    ["osascript", "-e", _as_cmd],
                     start_new_session=True,
                     stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                 )
+                time.sleep(0.2)
                 os._exit(0)
 
 STORAGE_DIR = resolve_storage_dir()
