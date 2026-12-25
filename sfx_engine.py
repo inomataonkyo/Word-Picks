@@ -592,6 +592,39 @@ _NOISE_HEAD_RE = _re_udi.compile(r"^(?:の|な|に|を|が|は|で|と|も|へ|�
 def _katakana_to_hiragana_udi(text: str) -> str:
     return "".join(chr(ord(c) - 0x60) if 0x30A1 <= ord(c) <= 0x30F6 else c for c in text)
 
+def _expand_romaji_variants(nr: str) -> list:
+    if not nr or not nr.isascii():
+        return [nr] if nr else []
+    s = nr.lower().replace("'", "").replace("-", "")
+    variants, seen = [], set()
+    def add(v):
+        if v and v not in seen:
+            seen.add(v); variants.append(v)
+    to_hep = (
+        s.replace("sy", "sh").replace("ty", "ch").replace("zy", "j").replace("jy", "j")
+        .replace("si", "shi").replace("ti", "chi").replace("tu", "tsu")
+        .replace("hu", "fu").replace("zi", "ji").replace("di", "ji").replace("du", "zu")
+        .replace("nn", "n")
+    )
+    to_hep = re.sub(r"m([bmp])", r"n\1", to_hep)
+    to_kun = (
+        to_hep.replace("sha", "sya").replace("shu", "syu").replace("sho", "syo")
+        .replace("cha", "tya").replace("chu", "tyu").replace("cho", "tyo")
+        .replace("ja", "zya").replace("ju", "zyu").replace("jo", "zyo")
+        .replace("shi", "si").replace("chi", "ti").replace("tsu", "tu")
+        .replace("fu", "hu").replace("ji", "zi")
+    )
+    base_forms = [s, to_hep, to_kun]
+    for b in list(base_forms):
+        sv = b.replace("ou", "o").replace("oo", "o").replace("oh", "o").replace("uu", "u").replace("aa", "a").replace("ii", "i").replace("ee", "e")
+        base_forms.append(sv)
+        if "o" in sv: base_forms.extend([sv.replace("o", "ou"), sv.replace("o", "oo")])
+        if "u" in sv: base_forms.append(sv.replace("u", "uu"))
+    for v in base_forms:
+        add(v); add(v.replace("n", "nn"))
+    return variants[:12]
+
+
 class UnifiedDictIndex:
     def __init__(self, cache_path: str = "dict_index_cache.pkl"):
         self.cache_path = Path(cache_path)
@@ -749,16 +782,20 @@ class UnifiedDictIndex:
                 ae(ex_e, [ql])
                 if ql in self.en_to_ja: aj(tr_j, self.en_to_ja[ql][:15])
                 if ql in self.en_synonyms: ae(sy_e, self.en_synonyms[ql][:12])
-            if nr and nr in self.romaji_to_ja:
-                jh = self.romaji_to_ja[nr]; aj(ex_j, jh)
-                for jw in jh[:12]: ae(tr_e, self.ja_to_en.get(jw, [])[:25] + self.core_ja_to_en.get(jw, [])[:6])
+            _nr_vars = _expand_romaji_variants(nr) if nr else []
+            for _nv in _nr_vars:
+                if _nv in self.romaji_to_ja:
+                    jh = self.romaji_to_ja[_nv]; aj(ex_j, jh)
+                    for jw in jh[:12]: ae(tr_e, self.ja_to_en.get(jw, [])[:25] + self.core_ja_to_en.get(jw, [])[:6])
             if len(ql) >= 2:
                 ep = self._prefix_slice(self._sorted_en_keys, ql, 50); ae(pr_e, ep)
                 for w in ep[:8]: aj(tr_j, self.en_to_ja.get(w, [])[:4])
             if len(nr) >= 2:
-                for rp in self._prefix_slice(self._sorted_romaji_keys, nr, 40):
-                    jp = self.romaji_to_ja.get(rp, []); aj(pr_j, jp[:4])
-                    for jw in jp[:3]: ae(tr_e, self.ja_to_en.get(jw, [])[:4])
+                for _nv in _nr_vars[:4]:
+                    if len(_nv) >= 2:
+                        for rp in self._prefix_slice(self._sorted_romaji_keys, _nv, 40):
+                            jp = self.romaji_to_ja.get(rp, []); aj(pr_j, jp[:4])
+                            for jw in jp[:3]: ae(tr_e, self.ja_to_en.get(jw, [])[:4])
         else:
             for f in (q, nk):
                 if not f: continue
