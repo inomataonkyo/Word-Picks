@@ -55,9 +55,16 @@ if getattr(sys, "frozen", False) and sys.platform == "darwin" and str(Path(sys.e
                 subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(_app_b)], capture_output=True)
                 subprocess.run(["touch", str(_app_b)], capture_output=True)
                 subprocess.run(["/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", str(_app_b)], capture_output=True)
-                _new_exe = _app_b / "Contents/MacOS" / Path(sys.executable).name
-                if _new_exe.exists():
-                    os.execv(str(_new_exe), [str(_new_exe)] + sys.argv[1:])
+                import shlex
+                _cmd = f"sleep 0.6 && open -n {shlex.quote(str(_app_b))}"
+                subprocess.Popen(
+                    ["/bin/sh", "-c", _cmd],
+                    start_new_session=True,
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+                os._exit(0)
 
 STORAGE_DIR = resolve_storage_dir()
 DB_DIR = STORAGE_DIR / "databases"
