@@ -56,7 +56,7 @@ if getattr(sys, "frozen", False) and sys.platform == "darwin" and str(Path(sys.e
                 subprocess.run(["touch", str(_app_b)], capture_output=True)
                 subprocess.run(["/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", str(_app_b)], capture_output=True)
                 _as_path = str(_app_b).replace('\\', '\\\\').replace('"', '\\"')
-                _as_cmd = f'do shell script "sleep 0.7 && open -n \"{_as_path}\""'
+                _as_cmd = f'delay 0.8\ntell application "Finder" to open POSIX file "{_as_path}"'
                 subprocess.Popen(
                     ["osascript", "-e", _as_cmd],
                     start_new_session=True,
@@ -848,32 +848,39 @@ class SoundPickApp(QMainWindow):
         if getattr(self, "_ssd_sync_running", False):
             return
         self._ssd_sync_running = True
-        self._flash_status("🔄 外付けドライブと同期中...", 15000)
+        if notify_empty:
+            self._flash_status("🔄 外付けドライブと同期中...", 15000)
+        state = {"done": False, "logs": []}
         def _worker():
-            logs = []
             try:
                 import sync_manager as _sm
-                logs = _sm.sync_all_connected_ssds(STORAGE_DIR) or []
+                state["logs"] = _sm.sync_all_connected_ssds(STORAGE_DIR) or []
             except Exception:
                 pass
-            def _on_done():
-                self._ssd_sync_running = False
-                if logs:
-                    active_db = self._get_active_db_path()
-                    self.index_data = self._load_db_fast(active_db)
-                    self._refresh_db_combo()
-                    self._reload_dict(force=True)
-                    self.__dict__.setdefault("_cache__find_candidates", {}).clear()
-                    self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
-                    self._flash_status(f"✅ 同期完了: {logs}", 5000)
+            finally:
+                state["done"] = True
+        def _poll_done():
+            if not state["done"]:
+                QTimer.singleShot(80, _poll_done)
+                return
+            self._ssd_sync_running = False
+            logs = state["logs"]
+            if logs:
+                active_db = self._get_active_db_path()
+                self.index_data = self._load_db_fast(active_db)
+                self._refresh_db_combo()
+                self._reload_dict(force=True)
+                self.__dict__.setdefault("_cache__find_candidates", {}).clear()
+                self._update_suggestions(self.search_input.text() or getattr(self, "_override_bg_query", ""))
+                self._flash_status(f"✅ 同期完了: {logs[0]}", 5000)
+            else:
+                if notify_empty:
+                    self._flash_status("✅ 同期完了（最新の状態です）", 3000)
                 else:
-                    if notify_empty:
-                        self._flash_status("✅ 同期完了（最新の状態です）", 3000)
-                    else:
-                        self._flash_status("", 1)
-                self._prewarm_search_cache()
-            QTimer.singleShot(0, _on_done)
+                    self._flash_status("", 1)
+            self._prewarm_search_cache()
         threading.Thread(target=_worker, daemon=True).start()
+        QTimer.singleShot(80, _poll_done)
 
     def _load_all_data(self):
         """インデックス・マスター辞書・共有辞書・個人辞書をメモリに読み込む"""
