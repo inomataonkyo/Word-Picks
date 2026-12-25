@@ -23,6 +23,42 @@ from voice_engine import VoiceWorker, is_voice_available, detect_voice_backend
 # ==========================================
 # 定数・設定値（パス・UI寸法・DAW定義）
 # ==========================================
+if getattr(sys, "frozen", False) and sys.platform == "darwin" and str(Path(sys.executable).resolve()).startswith("/Volumes/"):
+    _app_b = next((p for p in Path(sys.executable).resolve().parents if p.suffix == ".app"), None)
+    if _app_b:
+        _target_b = _app_b.parent / "Word Picks (Portable).app"
+        if _app_b.name != "Word Picks (Portable).app" and not _target_b.exists():
+            try:
+                _app_b.rename(_target_b)
+                _app_b = _target_b
+            except Exception:
+                pass
+        subprocess.run(["dot_clean", "-m", str(_app_b)], capture_output=True)
+        _pl_p = _app_b / "Contents/Info.plist"
+        _port_icns = _app_b / "Contents/Resources/WordPicks_Portable.icns"
+        if _pl_p.exists() and _port_icns.exists():
+            import plistlib
+            with open(_pl_p, "rb") as _f:
+                _pl = plistlib.load(_f)
+            if (
+                _pl.get("CFBundleIconFile") != "WordPicks_Portable.icns"
+                or _pl.get("CFBundleIdentifier") != "com.ikonlab.wordpicks.portable"
+                or _pl.get("CFBundleDisplayName") != "Word Picks (Portable)"
+            ):
+                _pl["CFBundleIconFile"] = "WordPicks_Portable.icns"
+                _pl["CFBundleIdentifier"] = "com.ikonlab.wordpicks.portable"
+                _pl["CFBundleDisplayName"] = "Word Picks (Portable)"
+                _pl["CFBundleName"] = "Word Picks (Portable)"
+                with open(_pl_p, "wb") as _f:
+                    plistlib.dump(_pl, _f)
+                subprocess.run(["xattr", "-cr", str(_app_b)], capture_output=True)
+                subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(_app_b)], capture_output=True)
+                subprocess.run(["touch", str(_app_b)], capture_output=True)
+                subprocess.run(["/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", str(_app_b)], capture_output=True)
+                _new_exe = _app_b / "Contents/MacOS" / Path(sys.executable).name
+                if _new_exe.exists():
+                    os.execv(str(_new_exe), [str(_new_exe)] + sys.argv[1:])
+
 STORAGE_DIR = resolve_storage_dir()
 DB_DIR = STORAGE_DIR / "databases"
 LEGACY_INDEX_FILE = STORAGE_DIR / "sfx_index.json"
@@ -3949,40 +3985,6 @@ class _SimpleBridge(QObject):
 
 
 if __name__ == "__main__":
-    if getattr(sys, "frozen", False) and sys.platform == "darwin" and str(Path(sys.executable).resolve()).startswith("/Volumes/"):
-        _app_b = next((p for p in Path(sys.executable).resolve().parents if p.suffix == ".app"), None)
-        if _app_b:
-            _target_b = _app_b.parent / "Word Picks (Portable).app"
-            if _app_b.name != "Word Picks (Portable).app" and not _target_b.exists():
-                try:
-                    _app_b.rename(_target_b)
-                    _app_b = _target_b
-                except Exception:
-                    pass
-            subprocess.run(["dot_clean", "-m", str(_app_b)], capture_output=True)
-            _pl_p = _app_b / "Contents/Info.plist"
-            _port_icns = _app_b / "Contents/Resources/WordPicks_Portable.icns"
-            if _pl_p.exists() and _port_icns.exists():
-                import plistlib
-                with open(_pl_p, "rb") as _f:
-                    _pl = plistlib.load(_f)
-                if (
-                    _pl.get("CFBundleIconFile") != "WordPicks_Portable.icns"
-                    or _pl.get("CFBundleIdentifier") != "com.ikonlab.wordpicks.portable"
-                    or _pl.get("CFBundleDisplayName") != "Word Picks (Portable)"
-                ):
-                    _pl["CFBundleIconFile"] = "WordPicks_Portable.icns"
-                    _pl["CFBundleIdentifier"] = "com.ikonlab.wordpicks.portable"
-                    _pl["CFBundleDisplayName"] = "Word Picks (Portable)"
-                    _pl["CFBundleName"] = "Word Picks (Portable)"
-                    with open(_pl_p, "wb") as _f:
-                        plistlib.dump(_pl, _f)
-                    subprocess.run(["xattr", "-cr", str(_app_b)], capture_output=True)
-                    subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(_app_b)], capture_output=True)
-                    subprocess.run(["touch", str(_app_b)], capture_output=True)
-                    subprocess.run(["/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister", "-f", str(_app_b)], capture_output=True)
-                    subprocess.Popen(["open", "-n", str(_app_b)])
-                    sys.exit(0)
     app = QApplication(sys.argv)
     if str(STORAGE_DIR).startswith("/Volumes/") and getattr(sys, "frozen", False):
         _p_icon = Path(sys.executable).resolve().parent.parent / "Resources/WordPicks_Portable.icns"
